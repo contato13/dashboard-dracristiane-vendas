@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dra. Cristiane · Vendas e tempo de fechamento</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --font-anthropic-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-anthropic-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --cds-font-size-title:1.75rem;
+  --cds-font-size-heading:1.125rem;
+  --cds-font-size-body:0.9375rem;
+  --cds-font-size-caption:0.8125rem;
+  --cds-font-weight-medium:600;
+  --cds-gap-xs:4px;
+  --cds-gap-sm:8px;
+  --cds-gap-md:12px;
+  --cds-gap-xl:32px;
+  --cds-pad-xs:4px;
+  --cds-pad-sm:8px;
+  --cds-pad-lg:16px;
+  --cds-radius:10px;
+  --color-bg:#faf9f6;
+  --color-panel:#ffffff;
+  --color-fg:#1f1e1c;
+  --color-fg-muted:#6b6963;
+  --color-border-line:#e7e4dd;
+  --color-ok:#2e7d4f;
+  --color-bad:#b4412d;
+  --color-warn:#9a6400;
+  --cds-surface-popover:#ffffff;
+  --cds-border:#dad6cd;
+  --cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);
+  --cds-text-secondary:#6b6963;
+  --cds-chart-axis:#cfcac0;
+  --cds-chart-grid:#ece9e2;
+  --vd-c0:#c4673f;
+  --vd-c1:#3d6db3;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-bg:#1b1a18;
+    --color-panel:#242320;
+    --color-fg:#ecebe6;
+    --color-fg-muted:#a29f97;
+    --color-border-line:#36342f;
+    --color-ok:#6fc28e;
+    --color-bad:#ef8b74;
+    --color-warn:#e2b04f;
+    --cds-surface-popover:#2b2a26;
+    --cds-border:#45433d;
+    --cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);
+    --cds-text-secondary:#a29f97;
+    --cds-chart-axis:#4a4842;
+    --cds-chart-grid:#302f2b;
+    --vd-c0:#e38b62;
+    --vd-c1:#7ea6e6;
+  }
+}
+html{background:var(--color-bg);-webkit-text-size-adjust:100%}
+body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
+.vd{max-width:1180px;margin:0 auto}
+[hidden]{display:none!important}
+.dash-skeleton{animation:vd-pulso 1.4s ease-in-out infinite}
+.vd-chart.dash-skeleton,.vd-table-wrap.dash-skeleton{background:var(--color-border-line);border-radius:var(--cds-radius);opacity:.55}
+@keyframes vd-pulso{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+.vd-fonte{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-sm) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:calc(-1 * var(--cds-gap-md))}
+.vd-fonte button,.vd-setup button{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 12px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.vd-fonte button:hover,.vd-setup button:hover{border-color:var(--color-fg-muted)}
+.vd-fonte .vd-link,.vd-setup .vd-link{border:none;background:none;padding:0;color:var(--color-fg-muted);text-decoration:underline;text-underline-offset:2px}
+.vd-setup{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm);max-width:680px;font-size:var(--cds-font-size-body);color:var(--color-fg)}
+.vd-setup label{font-weight:var(--cds-font-weight-medium)}
+.vd-setup-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.vd-setup input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-bg);color:var(--color-fg)}
+.vd--sem-fonte>:not(.vd-head):not(.vd-setup){display:none!important}
+.vd--sem-fonte .vd-fresh,.vd--sem-fonte .vd-lede{display:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+.vd{display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.vd-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.vd-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;max-width:80ch}
+.vd-fresh{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.vd-fresh.vd-warn{color:var(--color-warn)}
+.vd-lede{font-size:var(--cds-font-size-body);margin:var(--cds-gap-md) 0 0;max-width:72ch;line-height:1.5}
+.vd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md)}
+.vd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-xs);align-content:start}
+.vd-card h2{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);margin:0}
+.vd-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15;font-variant-numeric:tabular-nums}
+.vd-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0;line-height:1.45}
+.vd-up{color:var(--color-ok)}
+.vd-down{color:var(--color-bad)}
+.vd-sec{display:grid;gap:var(--cds-gap-sm);align-content:start;min-width:0}
+.vd-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.vd-sec h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.vd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-xl)}
+.vd-chart{position:relative;min-height:240px}
+.vd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;z-index:2;line-height:1.5}
+.vd-tip b{font-weight:var(--cds-font-weight-medium)}
+.vd-axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.vd-axis path,.vd-axis line{stroke:var(--cds-chart-axis)}
+.vd-grid line{stroke:var(--cds-chart-grid)}
+.vd-val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.vd-table-wrap{overflow-x:auto;min-height:3rem}
+.vd-scroll{max-height:30rem;overflow-y:auto}
+.vd-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.vd-table th,.vd-table td{text-align:left;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.vd-table th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);background:var(--color-bg);position:sticky;top:0}
+.vd-table .num{text-align:right}
+.vd-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.vd-details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.vd-details ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;display:grid;gap:var(--cds-gap-xs);line-height:1.5;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="vd">
+  <header class="vd-head" id="topo">
+    <h1>Vendas e tempo de fechamento</h1>
+    <p class="vd-sub">Clínica Dra. Cristiane · vendas da planilha Tempo de Compra do Lead Comercial, lida ao vivo (uma aba por mês, o mês da venda é o da aba). Os leads novos do DataCrazy entram só na conversão.</p>
+    <p class="vd-fresh" id="atualizacao">Última venda lançada na planilha: <b class="dash-skeleton" data-draw="f_ultima" data-source="resumo" data-field="ultima_venda" data-row="0">—</b>, há <b class="dash-skeleton" data-draw="f_dias" data-source="resumo" data-field="dias_desde_ultima" data-row="0">—</b> dias. O que não foi lançado na planilha não aparece aqui.</p>
+    <p class="vd-lede" id="resumo-frase">De <span class="dash-skeleton" data-draw="lede_inicio" data-source="resumo" data-field="primeiro_mes" data-row="0">—</span> para cá, a planilha tem <b class="dash-skeleton" data-draw="lede_total" data-source="resumo" data-field="vendas_total" data-row="0">—</b> vendas e R$ <b class="dash-skeleton" data-draw="lede_fat" data-source="resumo" data-field="faturamento_total" data-row="0">—</b> de faturamento. Metade das vendas fechou em até <b class="dash-skeleton" data-draw="lede_mediana" data-source="resumo" data-field="dias_mediana" data-row="0">—</b> dias depois do primeiro contato.</p>
+  </header>
+
+
+  <div class="vd-fonte" id="fonte">
+    <span id="fonte-status" role="status">Lendo a planilha…</span>
+    <button type="button" id="btn-atualizar">Atualizar</button>
+    <button type="button" class="vd-link" id="btn-trocar">Trocar planilha</button>
+  </div>
+
+  <form class="vd-setup" id="setup" hidden>
+    <label for="setup-link">Link da planilha Tempo de Compra do Lead Comercial</label>
+    <div class="vd-setup-row">
+      <input id="setup-link" type="text" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…" required>
+      <button type="submit">Conectar</button>
+      <button type="button" class="vd-link" id="setup-cancelar" hidden>Cancelar</button>
+    </div>
+    <p class="vd-note">A planilha precisa estar aberta para quem tem o link, como leitor. O link fica neste endereço (dá para salvar nos favoritos) e neste navegador. Ele não vai para o código do site.</p>
+  </form>
+
+  <section class="vd-kpis" id="numeros" aria-label="Números principais">
+    <div class="vd-card" id="card-vendas-mes">
+      <h2>Vendas no último mês lançado</h2>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_vendas" data-source="resumo" data-field="vendas_ultimo_mes" data-row="0">—</span></div>
+      <p class="vd-note"><span class="dash-skeleton" data-draw="k_mes" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span><span data-draw="k_parcial"></span> · <span class="dash-skeleton" data-draw="k_vendas_ant" data-source="resumo" data-field="vendas_mes_anterior" data-row="0">—</span> em <span class="dash-skeleton" data-draw="k_mes_ant" data-source="resumo" data-field="mes_anterior" data-row="0">—</span> (<span class="dash-skeleton" data-draw="k_var_vendas" data-source="resumo" data-field="variacao_vendas" data-row="0">—</span>)</p>
+    </div>
+    <div class="vd-card" id="card-faturamento-mes">
+      <h2>Faturamento no último mês lançado</h2>
+      <div class="vd-big">R$ <span class="dash-skeleton" data-draw="k_fat" data-source="resumo" data-field="faturamento_ultimo_mes" data-row="0">—</span></div>
+      <p class="vd-note">ticket médio R$ <span class="dash-skeleton" data-draw="k_ticket" data-source="resumo" data-field="ticket_ultimo_mes" data-row="0">—</span> · R$ <span class="dash-skeleton" data-draw="k_fat_ant" data-source="resumo" data-field="faturamento_mes_anterior" data-row="0">—</span> no mês anterior (<span class="dash-skeleton" data-draw="k_var_fat" data-source="resumo" data-field="variacao_faturamento" data-row="0">—</span>)</p>
+    </div>
+    <div class="vd-card" id="card-tempo">
+      <h2>Tempo até fechar</h2>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_med" data-source="resumo" data-field="dias_mediana" data-row="0">—</span> dias</div>
+      <p class="vd-note">mediana de <span class="dash-skeleton" data-draw="k_n" data-source="resumo" data-field="n_tempo" data-row="0">—</span> vendas, do primeiro contato à venda · a metade do meio fica entre <span class="dash-skeleton" data-draw="k_p25" data-source="resumo" data-field="dias_p25" data-row="0">—</span> e <span class="dash-skeleton" data-draw="k_p75" data-source="resumo" data-field="dias_p75" data-row="0">—</span> dias</p>
+    </div>
+    <div class="vd-card" id="card-procedimento">
+      <h2>Da venda ao procedimento</h2>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_proc" data-source="resumo" data-field="proc_mediana" data-row="0">—</span> dias</div>
+      <p class="vd-note">mediana de <span class="dash-skeleton" data-draw="k_n_proc" data-source="resumo" data-field="n_proc" data-row="0">—</span> procedimentos já realizados · <span class="dash-skeleton" data-draw="k_agendados" data-source="resumo" data-field="agendados" data-row="0">—</span> agendados e <span class="dash-skeleton" data-draw="k_sem_data" data-source="resumo" data-field="sem_data_procedimento" data-row="0">—</span> sem data</p>
+    </div>
+    <div class="vd-card" id="card-conversao">
+      <h2>Conversão dos leads novos</h2>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_conv" data-source="conversao" data-field="conversao_novos" data-row="0">—</span></div>
+      <p class="vd-note"><span class="dash-skeleton" data-draw="k_conv_v" data-source="conversao" data-field="vendas_leads_novos" data-row="0">—</span> vendas na planilha de <span class="dash-skeleton" data-draw="k_conv_l" data-source="conversao" data-field="leads_novos" data-row="0">—</span> leads criados no DataCrazy desde 26/10. Sobe à medida que as vendas recentes são lançadas.</p>
+      <p class="vd-note" data-draw="aviso_dc" hidden></p>
+    </div>
+  </section>
+
+  <section class="vd-sec" id="meses">
+    <h2>Vendas e faturamento por mês</h2>
+    <div class="vd-two">
+      <div class="vd-sec">
+        <h3>Vendas</h3>
+        <div class="vd-chart dash-skeleton" id="grafico-vendas-mes" data-draw="g_vendas_mes" data-source="por_mes"></div>
+      </div>
+      <div class="vd-sec">
+        <h3>Faturamento</h3>
+        <div class="vd-chart dash-skeleton" id="grafico-faturamento-mes" data-draw="g_fat_mes" data-source="por_mes"></div>
+      </div>
+    </div>
+    <p class="vd-note">Mês da aba da planilha, sem as vendas canceladas.</p>
+  </section>
+
+  <section class="vd-sec" id="criativos">
+    <h2>Criativos que mais venderam</h2>
+    <div class="vd-chart dash-skeleton" id="grafico-criativos" data-draw="g_criativos" data-source="por_criativo"></div>
+    <p class="vd-note">Os 12 criativos com mais vendas. Ficam fora do gráfico <b class="dash-skeleton" data-draw="c_insta" data-source="por_criativo" data-field="vendas" data-where="criativo=Instagram, sem criativo">—</b> vendas anotadas só como vindas do Instagram, <b class="dash-skeleton" data-draw="c_indic" data-source="por_criativo" data-field="vendas" data-where="criativo=Indicação">—</b> de indicação e <b class="dash-skeleton" data-draw="c_nao" data-source="por_criativo" data-field="vendas" data-where="criativo=Não anotado">—</b> sem origem anotada.</p>
+    <div class="vd-table-wrap vd-scroll dash-skeleton">
+      <table class="vd-table" data-source="por_criativo" data-row-key="criativo">
+        <thead><tr><th data-field="criativo">Criativo</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias até fechar</th><th data-field="ultima_venda">Última venda</th></tr></thead>
+        <tbody data-draw="t_criativos"></tbody>
+      </table>
+    </div>
+    <p class="vd-note">Criativo lido na observação de cada venda: o nome entre parênteses ou escrito depois de "criativo". Variantes do mesmo anúncio foram juntadas.</p>
+  </section>
+
+  <div class="vd-two">
+    <section class="vd-sec" id="tempo">
+      <h2>Quanto tempo o lead leva para fechar</h2>
+      <div class="vd-chart dash-skeleton" id="grafico-tempo" data-draw="g_faixas" data-source="faixas"></div>
+      <p class="vd-note">Dias entre a data do primeiro contato e a data da venda.</p>
+    </section>
+
+    <section class="vd-sec" id="regiao">
+      <h2>Por região</h2>
+      <div class="vd-table-wrap dash-skeleton">
+        <table class="vd-table" data-source="por_regiao" data-row-key="regiao">
+          <thead><tr><th data-field="regiao">Região</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias</th></tr></thead>
+          <tbody data-draw="t_regiao"></tbody>
+        </table>
+      </div>
+      <p class="vd-note">Pela cidade lançada na planilha. Interior de MS inclui Dourados e as demais cidades do estado.</p>
+    </section>
+  </div>
+
+  <section class="vd-sec" id="equipe">
+    <h2>Por quem fechou</h2>
+    <div class="vd-table-wrap dash-skeleton">
+      <table class="vd-table" data-source="por_quem" data-row-key="quem_fechou">
+        <thead><tr><th data-field="quem_fechou">Quem fechou</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias</th></tr></thead>
+        <tbody data-draw="t_quem"></tbody>
+      </table>
+    </div>
+    <p class="vd-note">Primeiro nome da equipe que aparece no fim da observação de cada venda.</p>
+  </section>
+
+  <section class="vd-sec" id="conversao">
+    <h2>Conversão dos leads novos</h2>
+    <p class="vd-note" data-draw="aviso_dc" hidden></p>
+    <div class="vd-two">
+      <div class="vd-sec">
+        <h3>Por semana em que o lead entrou</h3>
+        <div class="vd-table-wrap dash-skeleton">
+          <table class="vd-table" data-source="coorte" data-row-key="semana">
+            <thead><tr><th data-field="semana">Semana</th><th class="num" data-field="leads">Leads novos</th><th class="num" data-field="vendas">Vendas na planilha</th><th class="num" data-field="conversao">Conversão</th></tr></thead>
+            <tbody data-draw="t_coorte"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="vd-sec">
+        <h3>Por estado, pelo DDD do telefone</h3>
+        <div class="vd-table-wrap dash-skeleton">
+          <table class="vd-table" data-source="conversao_ddd" data-row-key="estado">
+            <thead><tr><th data-field="estado">Estado</th><th class="num" data-field="leads">Leads novos</th><th class="num" data-field="vendas">Vendas na planilha</th><th class="num" data-field="conversao">Conversão</th></tr></thead>
+            <tbody data-draw="t_ddd"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="vd-note">Leads criados no DataCrazy desde 26/10, contra as vendas da planilha cujo primeiro contato caiu no mesmo período. As semanas recentes ainda estão fechando e dependem do lançamento na planilha.</p>
+  </section>
+
+  <section class="vd-sec" id="lista">
+    <h2>Vendas lançadas, da mais recente para a mais antiga</h2>
+    <div class="vd-table-wrap vd-scroll dash-skeleton">
+      <table class="vd-table" data-source="vendas_lidas" data-row-key="chave">
+        <thead><tr><th data-field="chave">Aba · linha</th><th data-field="venda_em">Venda</th><th data-field="contato_em">Primeiro contato</th><th class="num" data-field="dias_ate_fechar">Dias até fechar</th><th class="num" data-field="valor">Valor</th><th data-field="regiao">Região</th><th data-field="quem_fechou">Quem fechou</th><th data-field="procedimento">Procedimento</th></tr></thead>
+        <tbody data-draw="t_lista"></tbody>
+      </table>
+    </div>
+    <p class="vd-note">Aba · linha aponta a linha da planilha, para conferir ou corrigir na fonte.</p>
+  </section>
+
+  <details class="vd-details" id="regras">
+    <summary>Como a planilha é lida e o que fica de fora</summary>
+    <ul>
+      <li>Cada linha com data da venda ou valor numa aba de mês é uma venda, e o mês da venda é o da aba. Linha só com nome ou produto ainda não conta. Abas novas, como a de dezembro, entram sozinhas. As colunas são achadas pelo nome do cabeçalho, então mudar a ordem ou o nome exato não quebra a leitura.</li>
+      <li><b class="dash-skeleton" data-draw="d_canceladas" data-source="resumo" data-field="canceladas" data-row="0">—</b> venda(s) marcada(s) como cancelada ficam fora de tudo.</li>
+      <li><b class="dash-skeleton" data-draw="d_ajustes" data-source="resumo" data-field="datas_ajustadas" data-row="0">—</b> datas foram lidas com ajuste: primeiro contato com o ano digitado um ano à frente, data no formato mês/dia, data sem ano e realização com o ano errado. A linha de cada uma aparece na planilha pelo Aba · linha.</li>
+      <li><b class="dash-skeleton" data-draw="d_sem_tempo" data-source="resumo" data-field="sem_tempo" data-row="0">—</b> vendas ficam fora do tempo até fechar: sem data de primeiro contato, primeiro contato depois da venda ou data da venda fora do mês da aba. Elas continuam nas contagens e no faturamento.</li>
+      <li>Da venda ao procedimento conta só procedimentos com data já passada. Datas futuras contam como agendadas, e "?/?" ou vazio como sem data. Realização mais de 60 dias antes da venda é lida como do ano seguinte.</li>
+      <li>Região: Campo Grande; Interior de MS (cidades com -MS, cidades de MS conhecidas e, se a cidade não for reconhecida, DDD 67); São Paulo; Exterior. Cidades que caíram em Outros: <b class="dash-skeleton" data-draw="d_outros" data-source="resumo" data-field="cidades_outros" data-row="0">—</b>.</li>
+      <li>Quem fechou: Cris, José, Letícia, Priccila ou Ana, o primeiro desses nomes no último trecho da observação. <b class="dash-skeleton" data-draw="d_sem_nome" data-source="resumo" data-field="sem_nome" data-row="0">—</b> vendas não citam ninguém da equipe.</li>
+      <li>Criativo: o nome escrito na observação, entre parênteses ou depois de "criativo". Variantes do mesmo anúncio foram juntadas, como "Quanto custa uma cirurgia" em Quanto custa e "blusa branca" ou "blazer branco" em Roupa branca. Quando o fundo do vídeo é citado (leão, parede verde, ponte), ele define o criativo. Instagram, sem criativo, é a venda anotada só como vinda do Instagram.</li>
+      <li>Conversão: leads criados no DataCrazy por semana desde 26/10, contra as vendas da planilha cujo primeiro contato caiu na mesma semana. Por estado, usa o DDD do telefone nas duas pontas: 67 é MS, 11 a 19 é SP.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+// Guarda os dados de cada fonte e de cada cálculo e redesenha os elementos marcados com
+// data-draw. As funções de cálculo e de desenho mais abaixo são as mesmas do painel no Claude.
+const VD = { loaders: {}, calcs: [], draws: {}, store: {} };
+const dash = {
+  loader(id, def) {
+    VD.loaders[id] = def;
+  },
+  calc(id, def) {
+    VD.calcs.push([id, def]);
+  },
+  draw(id, fn) {
+    VD.draws[id] = fn;
+  },
+  data(id) {
+    return VD.store[id] || { status: 'loading', data: null };
+  },
+  get colors() {
+    const css = getComputedStyle(document.documentElement);
+    return [css.getPropertyValue('--vd-c0').trim(), css.getPropertyValue('--vd-c1').trim()];
+  },
+};
+</script>
+<script>
+// Fontes. Vendas: planilha Tempo de Compra do Lead Comercial, uma aba por mês, lida direto do
+// Google pelo link (a planilha precisa estar aberta para quem tem o link). O link não fica no
+// código: vem do endereço da página (?planilha=) ou do que foi colado no campo de conexão.
+// Leads novos: DataCrazy, pela função /api/leads deste site, só para a conversão.
+
+const VD_MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const VD_MESES_ABA = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const VD_LEITOR_XLSX = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const vdTira = (s) => String(s == null ? '' : s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const vdSemCache = (u) => u + (u.includes('?') ? '&' : '?') + '_=' + Date.now();
+
+function vdCarregarLeitor() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, falha) => {
+    const s = document.createElement('script');
+    s.src = VD_LEITOR_XLSX;
+    s.onload = () => ok();
+    s.onerror = () => falha(new Error('não consegui carregar o leitor de planilhas'));
+    document.head.append(s);
+  });
+}
+
+// O Google manda data como número de série (dias desde 30/12/1899). Vira dd/mm/aaaa, o formato
+// que a leitura de datas mais abaixo já entende. Valor numérico segue como número.
+function vdCelula(v, tipo) {
+  if (v == null) return '';
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return '';
+    if (tipo === 'data' && v > 36000 && v < 73000) {
+      const d = new Date((Math.floor(v) - 25569) * 864e5);
+      return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear();
+    }
+    if (tipo === 'valor') return v;
+    return Number.isInteger(v) ? v.toFixed(0) : String(v);
+  }
+  if (typeof v === 'boolean') return v ? 'sim' : '';
+  const s = String(v).trim();
+  return tipo === 'data' ? s.replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, '') : s;
+}
+
+// Uma aba de mês vira linhas de venda. As colunas são achadas pelo nome do cabeçalho, então
+// mudar a ordem ou o nome exato não quebra a leitura. Do telefone sai só o DDD.
+function vdLinhasDaAba(aba, grade) {
+  const m = /^([a-z]+)\s+(\d{4})$/.exec(vdTira(aba));
+  const i = m ? VD_MESES.indexOf(m[1]) : -1;
+  if (i < 0) return null;
+  const linhas = Array.isArray(grade) ? grade : [];
+  if (!linhas.length) return { aba, linhas: [] };
+  const cab = (linhas[0] || []).map(vdTira);
+  const coluna = (teste) => cab.findIndex(teste);
+  const c = {
+    telefone: coluna((h) => h.includes('telefone')),
+    cidade: coluna((h) => h.includes('cidade')),
+    produto: coluna((h) => h.includes('produto')),
+    contato: coluna((h) => h.includes('primeiro contato')),
+    venda: coluna((h) => h.includes('venda') && !h.includes('valor')),
+    realizacao: coluna((h) => h.includes('realiza')),
+    valor: coluna((h) => h.includes('valor')),
+    observacao: coluna((h) => h.includes('observa')),
+  };
+  if (c.venda < 0 || c.valor < 0) return { aba, semColunas: true, linhas: [] };
+  const cel = (l, j, tipo) => (j >= 0 && j < l.length ? vdCelula(l[j], tipo) : '');
+  const mes = m[2] + '-' + String(i + 1).padStart(2, '0');
+  const saida = [];
+  linhas.slice(1).forEach((l, k) => {
+    if (!Array.isArray(l) || !l.some((x) => String(x == null ? '' : x).trim())) return;
+    const tel = String(cel(l, c.telefone)).replace(/\D/g, '');
+    let ddd = '';
+    if (tel.startsWith('55') && tel.length >= 12) ddd = tel.slice(2, 4);
+    else if (tel.length === 10 || tel.length === 11) ddd = tel.slice(0, 2);
+    saida.push({
+      aba,
+      linha: k + 2,
+      mes,
+      ddd,
+      cidade: cel(l, c.cidade),
+      produto: cel(l, c.produto),
+      primeiro_contato: cel(l, c.contato, 'data'),
+      data_venda: cel(l, c.venda, 'data'),
+      data_realizacao: cel(l, c.realizacao, 'data'),
+      valor: cel(l, c.valor, 'valor'),
+      observacao: cel(l, c.observacao),
+    });
+  });
+  return { aba, linhas: saida };
+}
+
+// 1º caminho: a pasta inteira em .xlsx, com todas as abas e as datas sem reformatação.
+async function vdPastaInteira(id) {
+  let r;
+  try {
+    r = await fetch(vdSemCache('https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx'));
+  } catch (e) {
+    throw new Error('o navegador não deixou baixar a planilha inteira');
+  }
+  if (r.status === 401 || r.status === 403) throw new Error('a planilha não está aberta para quem tem o link');
+  if (r.status === 404) throw new Error('planilha não encontrada');
+  if (!r.ok) throw new Error('o Google respondeu ' + r.status);
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (!(b[0] === 0x50 && b[1] === 0x4b)) throw new Error('a planilha não está aberta para quem tem o link');
+  await vdCarregarLeitor();
+  const pasta = XLSX.read(b, { type: 'array', cellDates: false });
+  return pasta.SheetNames.map((aba) => ({
+    aba,
+    grade: XLSX.utils.sheet_to_json(pasta.Sheets[aba], { header: 1, raw: true, defval: '', blankrows: true }),
+  }));
+}
+
+function vdCSV(texto) {
+  const t = texto.charCodeAt(0) === 0xfeff ? texto.slice(1) : texto;
+  const linhas = [];
+  let linha = [];
+  let campo = '';
+  let aspas = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (aspas) {
+      if (ch === '"' && t[i + 1] === '"') {
+        campo += '"';
+        i++;
+      } else if (ch === '"') aspas = false;
+      else campo += ch;
+    } else if (ch === '"') aspas = true;
+    else if (ch === ',') {
+      linha.push(campo);
+      campo = '';
+    } else if (ch === '\n') {
+      linha.push(campo);
+      linhas.push(linha);
+      linha = [];
+      campo = '';
+    } else if (ch !== '\r') campo += ch;
+  }
+  if (campo || linha.length) {
+    linha.push(campo);
+    linhas.push(linha);
+  }
+  return linhas;
+}
+
+// 2º caminho, se o .xlsx não vier: uma aba de cada vez, de janeiro de 2026 até o mês que vem.
+// Pedir uma aba que não existe devolve a primeira aba, então cada aba só fica se as vendas
+// dela forem do mês do nome e se o conteúdo não repetir o de outra aba.
+async function vdAbaPorAba(id) {
+  const agora = new Date();
+  const ultimo = agora.getFullYear() * 12 + agora.getMonth() + 1;
+  const pedidos = [];
+  for (let k = 2026 * 12; k <= ultimo; k++) {
+    const aba = VD_MESES_ABA[k % 12] + ' ' + Math.floor(k / 12);
+    const url = 'https://docs.google.com/spreadsheets/d/' + id + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(aba);
+    pedidos.push(
+      fetch(vdSemCache(url))
+        .then(async (r) => ({ aba, status: r.status, texto: r.ok ? await r.text() : '' }))
+        .catch(() => ({ aba, status: 0, texto: '' }))
+    );
+  }
+  const respostas = await Promise.all(pedidos);
+  const aceitos = new Set();
+  const abas = [];
+  let fechada = 0;
+  for (const { aba, status, texto } of respostas) {
+    if (status === 401 || status === 403 || /^\s*</.test(texto)) {
+      fechada++;
+      continue;
+    }
+    if (!texto.trim() || aceitos.has(texto)) continue;
+    const grade = vdCSV(texto);
+    const lida = vdLinhasDaAba(aba, grade);
+    if (!lida || lida.semColunas) continue;
+    const mes = lida.linhas.length ? lida.linhas[0].mes : '';
+    const datas = lida.linhas.map((l) => /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(l.data_venda))).filter(Boolean);
+    const doMes = datas.filter((d) => d[3] + '-' + d[2].padStart(2, '0') === mes).length;
+    if (datas.length && doMes / datas.length < 0.5) continue;
+    aceitos.add(texto);
+    abas.push({ aba, grade });
+  }
+  if (!abas.length) throw new Error(fechada ? 'a planilha não está aberta para quem tem o link' : 'não achei abas de mês na planilha');
+  return abas;
+}
+
+dash.loader('planilha', {
+  fn: async ({ planilha }) => {
+    let abas;
+    let via = 'pasta inteira';
+    try {
+      abas = await vdPastaInteira(planilha);
+    } catch (e) {
+      console.warn('[painel] leitura da pasta inteira falhou, indo aba por aba:', e.message);
+      abas = await vdAbaPorAba(planilha);
+      via = 'aba por aba';
+    }
+    const data = [];
+    const lidas = [];
+    const semColunas = [];
+    for (const { aba, grade } of abas) {
+      const r = vdLinhasDaAba(aba, grade);
+      if (!r) continue;
+      if (r.semColunas) {
+        semColunas.push(aba);
+        continue;
+      }
+      lidas.push(aba);
+      data.push(...r.linhas);
+    }
+    if (!lidas.length) throw new Error('nenhuma aba de mês tem as colunas de data da venda e de valor');
+    return { data, meta: { abas: lidas, semColunas, via } };
+  },
+});
+
+dash.loader('entradas', {
+  fn: async () => {
+    let r;
+    try {
+      r = await fetch('/api/leads', { headers: { Accept: 'application/json' } });
+    } catch (e) {
+      return { off: true, message: 'A conversão não carregou: a função do DataCrazy não respondeu.' };
+    }
+    let j = null;
+    try {
+      j = await r.json();
+    } catch (e) {
+      j = null;
+    }
+    if (r.status === 501 || (j && j.erro === 'sem_token')) {
+      return { off: true, message: 'A conversão aparece quando o token do DataCrazy estiver na variável DATACRAZY_TOKEN do projeto no Vercel.' };
+    }
+    if (!r.ok || !j || !Array.isArray(j.data)) throw new Error((j && j.mensagem) || 'a função do DataCrazy respondeu ' + r.status);
+    return { data: j.data };
+  },
+});
+
+dash.calc('vendas_lidas', {
+  title: 'Vendas da planilha, com as datas conferidas',
+  description: 'Uma linha por venda lançada. Lê as datas (dia/mês/ano, sem ano, e mês/dia quando o segundo número passa de 12), devolve um ano ao primeiro contato digitado no ano seguinte, marca canceladas, classifica região e quem fechou, e calcula os dias até fechar e até o procedimento.',
+  inputs: ['planilha'],
+  fn: (planilha) => {
+    const DIA = 864e5;
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    const norm = (s) => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const iso = (a, m, d) => {
+      const x = new Date(Date.UTC(a, m - 1, d));
+      return x.getUTCFullYear() === a && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? x.toISOString().slice(0, 10) : null;
+    };
+    const somaAno = (ymd, n) => iso(Number(ymd.slice(0, 4)) + n, Number(ymd.slice(5, 7)), Number(ymd.slice(8, 10)));
+    const dias = (de, ate) => Math.round((Date.parse(ate) - Date.parse(de)) / DIA);
+    const lerData = (texto, ano) => {
+      const s = norm(texto);
+      let m = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(s);
+      if (m) {
+        let d = Number(m[1]);
+        let mes = Number(m[2]);
+        let a = m[3] ? Number(m[3]) : ano;
+        if (a < 100) a += 2000;
+        let ajuste = m[3] ? null : 'data sem ano';
+        if (mes > 12 && d <= 12) {
+          [d, mes] = [mes, d];
+          ajuste = 'data no formato mês/dia';
+        }
+        const data = iso(a, mes, d);
+        return data ? { data, ajuste, soMes: false } : null;
+      }
+      m = /^([a-z]+)\s*\/\s*(\d{2,4})$/.exec(s);
+      if (m && MESES.includes(m[1])) {
+        let a = Number(m[2]);
+        if (a < 100) a += 2000;
+        return { data: iso(a, MESES.indexOf(m[1]) + 1, 1), ajuste: 'data só com o mês', soMes: true };
+      }
+      return null;
+    };
+    const emReais = (texto) => {
+      if (typeof texto === 'number') return Number.isFinite(texto) ? texto : null;
+      const s = String(texto || '').replace(/[^\d,.]/g, '');
+      if (!s) return null;
+      const n = Number(s.replace(/\./g, '').replace(',', '.'));
+      return Number.isFinite(n) ? n : null;
+    };
+    const CIDADES_MS = ['dourados', 'ponta pora', 'corumba', 'nioaque', 'ivinhema', 'maracaju', 'rio brilhante', 'amambai', 'nova andradina', 'tres lagoas', 'caarapo', 'itapora', 'navirai', 'fatima do sul', 'gloria de dourados', 'deodapolis', 'aquidauana', 'jardim', 'jatei', 'bonito', 'bodoquena', 'costa rica', 'rio verde', 'angelica', 'novo horizonte', 'camapua', 'anaurilandia', 'agua clara', 'sao gabriel', 'eldorado', 'nova alvorada', 'aral moreira', 'brasilandia', 'sidrolandia', 'coxim', 'miranda', 'bela vista', 'paranaiba', 'chapadao', 'cassilandia', 'aparecida do taboado', 'mundo novo', 'iguatemi', 'terenos', 'ladario'];
+    const regiao = (cidade, ddd) => {
+      const c = norm(cidade);
+      const partes = c.split('/').map((p) => p.replace(/\s*-\s*ms\b.*$/, '').trim());
+      if (/sao paulo/.test(c)) return 'São Paulo';
+      if (/^(campo gr?ande|cg)\b/.test(partes[0])) return 'Campo Grande';
+      if (/bolivia|paraguai|portug/.test(c)) return 'Exterior';
+      if (/-\s*ms\b/.test(c) || partes.some((p) => CIDADES_MS.some((x) => p.startsWith(x)))) return 'Interior de MS';
+      if (ddd === '67') return 'Interior de MS';
+      return 'Outros';
+    };
+    const EQUIPE = [
+      ['Cris', /\bcris\b/],
+      ['José', /\bjose\b/],
+      ['Letícia', /\bleticia\b/],
+      ['Priccila', /\bpr?i[sc]c?il+a\b/],
+      ['Ana', /\bana\b/],
+    ];
+    const primeiroNome = (texto) => {
+      let achado = null;
+      for (const [nome, re] of EQUIPE) {
+        const m = re.exec(texto);
+        if (m && (!achado || m.index < achado.i)) achado = { nome, i: m.index };
+      }
+      return achado ? achado.nome : null;
+    };
+    const quemFechou = (obs) => {
+      const o = norm(obs);
+      return primeiroNome(o.split('-').pop()) || primeiroNome(o.split('.').pop()) || 'Não citado';
+    };
+    const CRIATIVOS = [
+      [/indica|inica[cç]?ao|sogra|esposo|filha d[oa]|passou o contato/, 'Indicação'],
+      [/quanto custa/, 'Quanto custa'],
+      [/antes e depois/, 'Antes e depois'],
+      [/menina de branco/, 'Menina de branco'],
+      [/menina de vermelho/, 'Menina de vermelho'],
+      [/video cliente (vermelho|cris vermelho)|cliente vermelho/, 'Vídeo cliente vermelho'],
+      [/video cliente/, 'Vídeo cliente Dra. Cris'],
+      [/video crys/, 'Vídeo Crys'],
+      [/dour\w* se[mn] frag/, 'Dour sem frag'],
+      [/cg sem frag/, 'CG sem frag'],
+      [/cabelo preso/, 'Cabelo preso'],
+      [/procura-?\s?se/, 'Procura-se'],
+      [/sou de dourados/, 'Sou de Dourados'],
+      [/faz sucesso em cg/, 'Dra. faz sucesso em CG'],
+      [/ponte/, 'Ponte SP'],
+      [/betan/, 'Betânia'],
+      [/eco ?sistema/, 'Ecossistema Eric'],
+      [/como e feita/, 'Como é feita a oto'],
+      [/caixinha de perguntas/, 'Caixinha de perguntas'],
+      [/terno azul/, 'Terno azul'],
+      [/leao/, 'Leão atrás'],
+      [/parede (com folhas )?verde/, 'Parede verde'],
+      [/(roupa|blusa|blezer|blazer) branc/, 'Roupa branca'],
+      [/(roupa|blusa) preta/, 'Roupa preta'],
+      [/\(campo grande\)/, 'Campo Grande'],
+      [/\(dourados\)/, 'Dourados'],
+      [/patrocinado antigo/, 'Patrocinado antigo'],
+      [/anuncio crys/, 'Anúncio Crys'],
+      [/instagra[mn]/, 'Instagram, sem criativo'],
+    ];
+    const criativo = (obs) => {
+      const o = norm(obs);
+      const achado = CRIATIVOS.find(([re]) => re.test(o));
+      return achado ? achado[1] : 'Não anotado';
+    };
+    // Linha sem data da venda e sem valor (só nome ou produto) ainda não é venda lançada.
+    const preenchida = (v) => String(v == null ? '' : v).trim() !== '';
+    return planilha
+      .filter((p) => preenchida(p.data_venda) || preenchida(p.valor))
+      .map((p) => {
+        const ano = Number(p.mes.slice(0, 4));
+        const cancelada = /cancel/.test(norm(p.data_realizacao)) || /cancel/.test(norm(p.observacao));
+        const ajustes = [];
+        const venda = lerData(p.data_venda, ano);
+        if (venda && venda.ajuste) ajustes.push(venda.ajuste);
+        const anoVenda = venda ? Number(venda.data.slice(0, 4)) : ano;
+        let contato = lerData(p.primeiro_contato, anoVenda);
+        if (contato && contato.ajuste) ajustes.push(contato.ajuste);
+        let semTempo = null;
+        if (!venda || venda.soMes) semTempo = 'data da venda ilegível';
+        else if (venda.data.slice(0, 7) !== p.mes) semTempo = 'venda fora do mês da aba';
+        if (contato && !contato.soMes && venda && !venda.soMes && contato.data > venda.data) {
+          const umAnoAntes = somaAno(contato.data, -1);
+          if (dias(venda.data, contato.data) > 60 && umAnoAntes && umAnoAntes <= venda.data) {
+            contato = { data: umAnoAntes, ajuste: 'ano do primeiro contato corrigido', soMes: false };
+            ajustes.push(contato.ajuste);
+          } else if (!semTempo) semTempo = 'primeiro contato depois da venda';
+        }
+        if (!semTempo && (!contato || contato.soMes)) semTempo = 'sem data de primeiro contato';
+        let real = lerData(p.data_realizacao, anoVenda);
+        if (real && real.ajuste === 'data sem ano' && venda && real.data < venda.data) real = { ...real, data: somaAno(real.data, 1) };
+        // Realização mais de 60 dias antes da venda: o ano foi digitado ou lido errado (ex.: "janeiro/27").
+        if (real && !real.ajuste && !real.soMes && venda && !venda.soMes && real.data < venda.data && dias(real.data, venda.data) > 60) {
+          const umAnoDepois = somaAno(real.data, 1);
+          if (umAnoDepois && umAnoDepois >= venda.data) real = { ...real, data: umAnoDepois, ajuste: 'ano da realização corrigido' };
+        }
+        if (real && real.ajuste) ajustes.push(real.ajuste);
+        let procedimento = 'Sem data';
+        if (cancelada) procedimento = 'Cancelada';
+        else if (real && real.data) procedimento = !real.soMes && real.data <= hoje ? 'Realizado' : 'Agendado';
+        const vendaBoa = venda && !venda.soMes && venda.data.slice(0, 7) === p.mes;
+        const ateProcedimento = procedimento === 'Realizado' && vendaBoa ? dias(venda.data, real.data) : null;
+        return {
+          chave: p.aba + ' · ' + p.linha,
+          aba: p.aba,
+          linha: p.linha,
+          mes: p.mes,
+          cancelada,
+          venda_em: venda && !venda.soMes ? venda.data : null,
+          contato_em: contato && !contato.soMes ? contato.data : null,
+          realizacao_em: real && !real.soMes ? real.data : null,
+          procedimento,
+          dias_ate_fechar: semTempo ? null : dias(contato.data, venda.data),
+          motivo_sem_tempo: semTempo,
+          dias_ate_procedimento: ateProcedimento != null && ateProcedimento >= 0 ? ateProcedimento : null,
+          ajuste: ajustes.join('; ') || null,
+          valor: emReais(p.valor),
+          cidade: p.cidade,
+          regiao: regiao(p.cidade, p.ddd),
+          ddd: p.ddd,
+          quem_fechou: quemFechou(p.observacao),
+          criativo: criativo(p.observacao),
+          produto: p.produto,
+        };
+      })
+      .sort((a, b) => String(b.venda_em || b.mes).localeCompare(String(a.venda_em || a.mes)) || b.linha - a.linha);
+  },
+});
+
+dash.calc('resumo', {
+  title: 'Resumo das vendas',
+  description: 'Totais, último mês lançado contra o anterior, mediana e quartis de dias até fechar, mediana da venda ao procedimento e o que ficou de fora das contas.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const validas = vendas.filter((v) => !v.cancelada);
+    const meses = [...new Set(validas.map((v) => v.mes))].sort();
+    const ultimo = meses[meses.length - 1] || null;
+    const anterior = meses[meses.length - 2] || null;
+    const nomeMes = (m) => (m ? NOMES[Number(m.slice(5, 7)) - 1] + ' de ' + m.slice(0, 4) : null);
+    const soma = (xs) => xs.reduce((s, v) => s + (Number(v.valor) || 0), 0);
+    const ticket = (xs) => {
+      const com = xs.filter((v) => v.valor != null);
+      return com.length ? Math.round(soma(com) / com.length) : null;
+    };
+    const variacao = (agora, antes) => (antes ? Math.round(((agora - antes) / antes) * 1000) / 10 : null);
+    const quantil = (xs, q) => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const pos = (s.length - 1) * q;
+      const lo = Math.floor(pos);
+      const hi = Math.ceil(pos);
+      return Math.round((s[lo] + (s[hi] - s[lo]) * (pos - lo)) * 10) / 10;
+    };
+    const doUltimo = validas.filter((v) => v.mes === ultimo);
+    const doAnterior = validas.filter((v) => v.mes === anterior);
+    const tempos = validas.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar);
+    const proc = validas.filter((v) => v.dias_ate_procedimento != null).map((v) => v.dias_ate_procedimento);
+    const datas = validas.map((v) => v.venda_em).filter((d) => d && d <= hoje).sort();
+    const ultima = datas[datas.length - 1] || null;
+    const outros = [...new Set(validas.filter((v) => v.regiao === 'Outros').map((v) => v.cidade || '(sem cidade)'))];
+    return [
+      {
+        vendas_total: validas.length,
+        faturamento_total: Math.round(soma(validas)),
+        ticket_medio: ticket(validas),
+        primeiro_mes: nomeMes(meses[0]),
+        ultimo_mes: nomeMes(ultimo),
+        ultimo_mes_em_andamento: ultimo === hoje.slice(0, 7),
+        vendas_ultimo_mes: doUltimo.length,
+        faturamento_ultimo_mes: Math.round(soma(doUltimo)),
+        ticket_ultimo_mes: ticket(doUltimo),
+        mes_anterior: nomeMes(anterior),
+        vendas_mes_anterior: doAnterior.length,
+        faturamento_mes_anterior: Math.round(soma(doAnterior)),
+        variacao_vendas: variacao(doUltimo.length, doAnterior.length),
+        variacao_faturamento: variacao(soma(doUltimo), soma(doAnterior)),
+        dias_mediana: quantil(tempos, 0.5),
+        dias_p25: quantil(tempos, 0.25),
+        dias_p75: quantil(tempos, 0.75),
+        n_tempo: tempos.length,
+        proc_mediana: quantil(proc, 0.5),
+        n_proc: proc.length,
+        agendados: validas.filter((v) => v.procedimento === 'Agendado').length,
+        sem_data_procedimento: validas.filter((v) => v.procedimento === 'Sem data').length,
+        ultima_venda: ultima,
+        dias_desde_ultima: ultima ? Math.round((Date.parse(hoje) - Date.parse(ultima)) / 864e5) : null,
+        canceladas: vendas.filter((v) => v.cancelada).length,
+        datas_ajustadas: validas.filter((v) => v.ajuste).length,
+        sem_tempo: validas.filter((v) => v.dias_ate_fechar == null).length,
+        cidades_outros: outros.length ? outros.join(', ') : 'nenhuma',
+        sem_nome: validas.filter((v) => v.quem_fechou === 'Não citado').length,
+      },
+    ];
+  },
+});
+
+dash.calc('por_mes', {
+  title: 'Vendas e faturamento por mês',
+  description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar por aba de mês, sem as canceladas.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const validas = vendas.filter((v) => !v.cancelada);
+    const mediana = (xs) => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const meio = (s.length - 1) / 2;
+      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
+    };
+    return [...new Set(validas.map((v) => v.mes))].sort().map((mes) => {
+      const doMes = validas.filter((v) => v.mes === mes);
+      const comValor = doMes.filter((v) => v.valor != null);
+      const faturamento = doMes.reduce((s, v) => s + (Number(v.valor) || 0), 0);
+      return {
+        mes,
+        rotulo: CURTOS[Number(mes.slice(5, 7)) - 1] + '/' + mes.slice(2, 4),
+        vendas: doMes.length,
+        faturamento: Math.round(faturamento),
+        ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
+        dias_mediana: mediana(doMes.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+      };
+    });
+  },
+});
+
+dash.calc('faixas', {
+  title: 'Tempo até fechar, por faixa de dias',
+  description: 'Vendas agrupadas pelos dias entre o primeiro contato e a venda.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const FAIXAS = [
+      ['No mesmo dia', 0, 1],
+      ['1 a 3 dias', 1, 4],
+      ['4 a 7 dias', 4, 8],
+      ['8 a 14 dias', 8, 15],
+      ['15 a 30 dias', 15, 31],
+      ['31 a 60 dias', 31, 61],
+      ['61 a 180 dias', 61, 181],
+      ['Mais de 180 dias', 181, Infinity],
+    ];
+    const com = vendas.filter((v) => !v.cancelada && v.dias_ate_fechar != null);
+    return FAIXAS.map(([faixa, de, ate]) => ({ faixa, vendas: com.filter((v) => v.dias_ate_fechar >= de && v.dias_ate_fechar < ate).length }));
+  },
+});
+
+dash.calc('por_regiao', {
+  title: 'Vendas por região',
+  description: 'Vendas, participação, faturamento, ticket médio e mediana de dias até fechar por região da cidade lançada.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const validas = vendas.filter((v) => !v.cancelada);
+    const mediana = (xs) => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const meio = (s.length - 1) / 2;
+      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
+    };
+    return ['Campo Grande', 'Interior de MS', 'São Paulo', 'Exterior', 'Outros']
+      .map((regiao) => {
+        const da = validas.filter((v) => v.regiao === regiao);
+        const comValor = da.filter((v) => v.valor != null);
+        const faturamento = da.reduce((s, v) => s + (Number(v.valor) || 0), 0);
+        return {
+          regiao,
+          vendas: da.length,
+          participacao: validas.length ? Math.round((da.length / validas.length) * 1000) / 10 : null,
+          faturamento: Math.round(faturamento),
+          ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
+          dias_mediana: mediana(da.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+        };
+      })
+      .filter((r) => r.vendas > 0);
+  },
+});
+
+dash.calc('por_quem', {
+  title: 'Vendas por quem fechou',
+  description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar pelo nome da equipe citado no fim da observação.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const validas = vendas.filter((v) => !v.cancelada);
+    const mediana = (xs) => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const meio = (s.length - 1) / 2;
+      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
+    };
+    return [...new Set(validas.map((v) => v.quem_fechou))]
+      .map((quem) => {
+        const de = validas.filter((v) => v.quem_fechou === quem);
+        const comValor = de.filter((v) => v.valor != null);
+        const faturamento = de.reduce((s, v) => s + (Number(v.valor) || 0), 0);
+        return {
+          quem_fechou: quem,
+          vendas: de.length,
+          faturamento: Math.round(faturamento),
+          ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
+          dias_mediana: mediana(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+        };
+      })
+      .sort((a, b) => (a.quem_fechou === 'Não citado') - (b.quem_fechou === 'Não citado') || b.vendas - a.vendas);
+  },
+});
+
+dash.calc('por_criativo', {
+  title: 'Vendas por criativo',
+  description: 'Vendas, participação, faturamento, ticket médio, mediana de dias até fechar e última venda por criativo anotado na observação. Instagram sem criativo, indicação e sem anotação vêm no fim.',
+  inputs: ['vendas_lidas'],
+  fn: (vendas) => {
+    const ESPECIAIS = ['Instagram, sem criativo', 'Indicação', 'Não anotado'];
+    const validas = vendas.filter((v) => !v.cancelada);
+    const mediana = (xs) => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const meio = (s.length - 1) / 2;
+      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
+    };
+    return [...new Set([...validas.map((v) => v.criativo), ...ESPECIAIS])]
+      .map((criativo) => {
+        const de = validas.filter((v) => v.criativo === criativo);
+        const comValor = de.filter((v) => v.valor != null);
+        const faturamento = de.reduce((s, v) => s + (Number(v.valor) || 0), 0);
+        const datas = de.map((v) => v.venda_em).filter(Boolean).sort();
+        return {
+          criativo,
+          tipo: ESPECIAIS.includes(criativo) ? criativo : 'Criativo',
+          vendas: de.length,
+          participacao: validas.length ? Math.round((de.length / validas.length) * 1000) / 10 : null,
+          faturamento: Math.round(faturamento),
+          ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
+          dias_mediana: mediana(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+          ultima_venda: datas[datas.length - 1] || null,
+        };
+      })
+      .sort((a, b) => ESPECIAIS.indexOf(a.criativo) - ESPECIAIS.indexOf(b.criativo) || b.vendas - a.vendas || b.faturamento - a.faturamento);
+  },
+});
+
+dash.calc('conversao', {
+  title: 'Conversão dos leads novos',
+  description: 'Vendas da planilha com primeiro contato a partir de 26/10, divididas pelos leads criados no DataCrazy desde 26/10.',
+  inputs: ['vendas_lidas', 'entradas'],
+  fn: (vendas, entradas) => {
+    const leads = entradas.reduce((s, e) => s + (Number(e.leads) || 0), 0);
+    const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= '2026-10-26').length;
+    return [{ leads_novos: leads, vendas_leads_novos: vendidos, conversao_novos: leads ? Math.round((vendidos / leads) * 1000) / 10 : null }];
+  },
+});
+
+dash.calc('coorte', {
+  title: 'Conversão por semana de entrada',
+  description: 'Para cada semana desde 26/10: leads criados no DataCrazy e vendas da planilha cujo primeiro contato caiu na semana.',
+  inputs: ['vendas_lidas', 'entradas'],
+  fn: (vendas, entradas) =>
+    entradas.map((e) => {
+      const fim = new Date(Date.parse(e.semana + 'T00:00:00Z') + 7 * 864e5).toISOString().slice(0, 10);
+      const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= e.semana && v.contato_em < fim).length;
+      const leads = Number(e.leads) || 0;
+      return { semana: e.semana, leads, vendas: vendidos, conversao: leads ? Math.round((vendidos / leads) * 1000) / 10 : null };
+    }),
+});
+
+dash.calc('conversao_ddd', {
+  title: 'Conversão por estado (DDD)',
+  description: 'Leads criados no DataCrazy desde 26/10 e vendas da planilha com primeiro contato no mesmo período, pelo DDD do telefone: 67 é MS, 11 a 19 é SP.',
+  inputs: ['vendas_lidas', 'entradas'],
+  fn: (vendas, entradas) => {
+    const estado = (ddd) => {
+      const n = Number(ddd);
+      if (!n) return 'Sem DDD';
+      if (n === 67) return 'MS';
+      if (n >= 11 && n <= 19) return 'SP';
+      return 'Outros estados';
+    };
+    const novos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= '2026-10-26');
+    return [
+      ['MS', 'ms'],
+      ['SP', 'sp'],
+      ['Outros estados', 'outros'],
+      ['Sem DDD', 'sem_ddd'],
+    ].map(([nome, coluna]) => {
+      const leads = entradas.reduce((s, e) => s + (Number(e[coluna]) || 0), 0);
+      const vendidos = novos.filter((v) => estado(v.ddd) === nome).length;
+      return { estado: nome, leads, vendas: vendidos, conversao: leads ? Math.round((vendidos / leads) * 1000) / 10 : null };
+    });
+  },
+});
+</script>
+<script>
+const vdFmt = new Intl.NumberFormat('pt-BR');
+const vdFmt1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const vdFmt2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const vdN0 = (v) => vdFmt.format(v);
+const vdN1 = (v) => vdFmt1.format(v);
+const vdPct = (v) => vdFmt1.format(v) + '%';
+const vdReais = (v) => 'R$ ' + vdFmt.format(v);
+const vdReais2 = (v) => 'R$ ' + vdFmt2.format(v);
+const vdMil = (v) => (Math.abs(v) >= 1000 ? vdFmt1.format(v / 1000) + ' mil' : vdFmt.format(v));
+const vdSinal = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + vdFmt1.format(Math.abs(v)) + '%';
+const vdDMY = (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '—');
+const vdDM = (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '—');
+const vdMais6 = (s) => new Date(Date.parse(s + 'T00:00:00Z') + 6 * 864e5).toISOString().slice(0, 10);
+
+const vdLinhaDe = (fonte) => {
+  const d = dash.data(fonte);
+  return { d, linha: d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null };
+};
+
+const vdValor = (fonte, campo, formata) => (el) => {
+  const { d, linha } = vdLinhaDe(fonte);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  const v = linha ? linha[campo] : null;
+  el.textContent = v === null || v === undefined || v === '' ? '—' : formata(v);
+};
+
+[
+  ['f_ultima', 'resumo', 'ultima_venda', vdDMY],
+  ['lede_inicio', 'resumo', 'primeiro_mes', String],
+  ['lede_total', 'resumo', 'vendas_total', vdN0],
+  ['lede_fat', 'resumo', 'faturamento_total', vdN0],
+  ['lede_mediana', 'resumo', 'dias_mediana', vdN1],
+  ['k_vendas', 'resumo', 'vendas_ultimo_mes', vdN0],
+  ['k_mes', 'resumo', 'ultimo_mes', String],
+  ['k_vendas_ant', 'resumo', 'vendas_mes_anterior', vdN0],
+  ['k_mes_ant', 'resumo', 'mes_anterior', String],
+  ['k_fat', 'resumo', 'faturamento_ultimo_mes', vdN0],
+  ['k_ticket', 'resumo', 'ticket_ultimo_mes', vdN0],
+  ['k_fat_ant', 'resumo', 'faturamento_mes_anterior', vdN0],
+  ['k_med', 'resumo', 'dias_mediana', vdN1],
+  ['k_n', 'resumo', 'n_tempo', vdN0],
+  ['k_p25', 'resumo', 'dias_p25', vdN1],
+  ['k_p75', 'resumo', 'dias_p75', vdN1],
+  ['k_proc', 'resumo', 'proc_mediana', vdN1],
+  ['k_n_proc', 'resumo', 'n_proc', vdN0],
+  ['k_agendados', 'resumo', 'agendados', vdN0],
+  ['k_sem_data', 'resumo', 'sem_data_procedimento', vdN0],
+  ['k_conv', 'conversao', 'conversao_novos', vdPct],
+  ['k_conv_v', 'conversao', 'vendas_leads_novos', vdN0],
+  ['k_conv_l', 'conversao', 'leads_novos', vdN0],
+  ['d_canceladas', 'resumo', 'canceladas', vdN0],
+  ['d_ajustes', 'resumo', 'datas_ajustadas', vdN0],
+  ['d_sem_tempo', 'resumo', 'sem_tempo', vdN0],
+  ['d_outros', 'resumo', 'cidades_outros', String],
+  ['d_sem_nome', 'resumo', 'sem_nome', vdN0],
+].forEach(([nome, fonte, campo, formata]) => dash.draw(nome, vdValor(fonte, campo, formata)));
+
+dash.draw('f_dias', (el) => {
+  vdValor('resumo', 'dias_desde_ultima', vdN0)(el);
+  const { linha } = vdLinhaDe('resumo');
+  const frase = el.closest('.vd-fresh');
+  if (frase) frase.classList.toggle('vd-warn', !!linha && linha.dias_desde_ultima > 3);
+});
+
+dash.draw('k_parcial', (el) => {
+  const { linha } = vdLinhaDe('resumo');
+  el.textContent = linha && linha.ultimo_mes_em_andamento ? ', em andamento' : '';
+});
+
+for (const [nome, campo] of [
+  ['k_var_vendas', 'variacao_vendas'],
+  ['k_var_fat', 'variacao_faturamento'],
+]) {
+  dash.draw(nome, (el) => {
+    vdValor('resumo', campo, vdSinal)(el);
+    const { linha } = vdLinhaDe('resumo');
+    const v = linha ? linha[campo] : null;
+    el.classList.toggle('vd-up', v > 0);
+    el.classList.toggle('vd-down', v < 0);
+  });
+}
+
+function vdBarras(el, fonte, cfg) {
+  const d = dash.data(fonte);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  el.replaceChildren();
+  if (d.status !== 'ok') {
+    if (d.status === 'error') {
+      const p = document.createElement('p');
+      p.className = 'vd-err';
+      p.textContent = 'Este gráfico não carregou. O motivo aparece no topo da página.';
+      el.append(p);
+    }
+    return;
+  }
+  const rows = (Array.isArray(d.data) ? d.data : []).filter(cfg.filtro || (() => true)).slice(0, cfg.limite || Infinity);
+  const valor = (r) => Number(r[cfg.campo]) || 0;
+  if (!rows.some((r) => valor(r) > 0)) {
+    const p = document.createElement('p');
+    p.className = 'vd-note';
+    p.textContent = cfg.vazio;
+    el.append(p);
+    return;
+  }
+  const W = Math.max(260, Math.floor(el.clientWidth || 600));
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', cfg.aria).style('display', 'block');
+  const medir = (textos) => {
+    const g = svg.append('g').attr('class', 'vd-axis');
+    const larguras = textos.map((t) => g.append('text').text(t).node().getComputedTextLength());
+    g.remove();
+    return Math.max(0, ...larguras);
+  };
+  const maior = d3.max(rows, valor) || 1;
+  const rotuloValor = cfg.rotuloValor || vdN0;
+  const dica = document.createElement('div');
+  dica.className = 'vd-tip';
+  dica.style.display = 'none';
+  el.append(dica);
+  const mostrar = (ev, r) => {
+    const titulo = document.createElement('b');
+    titulo.textContent = cfg.titulo(r);
+    const linhas = [titulo, ...cfg.dica(r)].map((x) => {
+      const div = document.createElement('div');
+      if (typeof x === 'string') div.textContent = x;
+      else div.append(x);
+      return div;
+    });
+    dica.replaceChildren(...linhas);
+    dica.style.display = 'block';
+    const caixa = el.getBoundingClientRect();
+    dica.style.left = Math.max(0, Math.min(W - dica.offsetWidth, ev.clientX - caixa.left + 12)) + 'px';
+    dica.style.top = Math.max(0, ev.clientY - caixa.top - dica.offsetHeight - 10) + 'px';
+  };
+  const esconder = () => {
+    dica.style.display = 'none';
+  };
+  const porChave = new Map(rows.map((r) => [cfg.chave(r), r]));
+  const cor = dash.colors[cfg.cor || 0];
+
+  if (cfg.horizontal) {
+    const ML = Math.ceil(medir(rows.map(cfg.rotulo))) + 12;
+    const MR = Math.ceil(medir(rows.map((r) => rotuloValor(valor(r))))) + 12;
+    const MT = 4;
+    const MB = 24;
+    const BANDA = 30;
+    const H = MT + MB + rows.length * BANDA;
+    svg.attr('height', H);
+    const y = d3.scaleBand().domain(rows.map(cfg.chave)).range([MT, MT + rows.length * BANDA]).padding(0.25);
+    const x = d3.scaleLinear().domain([0, maior]).nice().range([ML, W - MR]);
+    const ticks = x.ticks(Math.max(2, Math.min(6, Math.floor((W - ML - MR) / 56)))).filter(Number.isInteger);
+    svg.append('g').attr('class', 'vd-grid').selectAll('line').data(ticks).join('line')
+      .attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', MT).attr('y2', H - MB);
+    svg.append('g').attr('class', 'vd-axis').attr('transform', 'translate(0,' + (H - MB) + ')')
+      .call(d3.axisBottom(x).tickValues(ticks).tickFormat(cfg.eixo || vdN0).tickSizeOuter(0));
+    svg.append('g').attr('class', 'vd-axis').attr('transform', 'translate(' + ML + ',0)')
+      .call(d3.axisLeft(y).tickSize(0).tickPadding(8).tickFormat((k) => cfg.rotulo(porChave.get(k))))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', ML).attr('width', (r) => Math.max(0, x(valor(r)) - ML))
+      .attr('y', (r) => y(cfg.chave(r))).attr('height', y.bandwidth())
+      .style('fill', cor);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vd-val')
+      .attr('x', (r) => x(valor(r)) + 5).attr('y', (r) => y(cfg.chave(r)) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => (valor(r) ? rotuloValor(valor(r)) : ''));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', ML).attr('width', Math.max(0, W - MR - ML))
+      .attr('y', (r) => y(cfg.chave(r)) - (y.step() - y.bandwidth()) / 2).attr('height', y.step())
+      .style('fill', 'transparent')
+      .on('pointermove pointerdown', (ev, r) => mostrar(ev, r)).on('pointerleave', esconder);
+  } else {
+    const MT = 18;
+    const MB = 26;
+    const MR = 6;
+    const H = 240;
+    svg.attr('height', H);
+    const y = d3.scaleLinear().domain([0, maior]).nice().range([H - MB, MT]);
+    const ticks = y.ticks(4).filter(Number.isInteger);
+    const ML = Math.ceil(medir(ticks.map(cfg.eixo || vdN0))) + 10;
+    const x = d3.scaleBand().domain(rows.map(cfg.chave)).range([ML, W - MR]).padding(0.25);
+    const passo = Math.max(1, Math.ceil(44 / x.step()));
+    svg.append('g').attr('class', 'vd-grid').selectAll('line').data(ticks).join('line')
+      .attr('x1', ML).attr('x2', W - MR).attr('y1', (t) => y(t)).attr('y2', (t) => y(t));
+    svg.append('g').attr('class', 'vd-axis').attr('transform', 'translate(' + ML + ',0)')
+      .call(d3.axisLeft(y).tickValues(ticks).tickFormat(cfg.eixo || vdN0).tickSize(0).tickPadding(6))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'vd-axis').attr('transform', 'translate(0,' + (H - MB) + ')')
+      .call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((k, i) => (i % passo ? '' : cfg.rotulo(porChave.get(k)))));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(cfg.chave(r))).attr('width', x.bandwidth())
+      .attr('y', (r) => y(valor(r))).attr('height', (r) => Math.max(0, y(0) - y(valor(r))))
+      .style('fill', cor);
+    const caberRotulo = medir(rows.map((r) => rotuloValor(valor(r)))) <= x.step();
+    if (caberRotulo) {
+      svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vd-val')
+        .attr('x', (r) => x(cfg.chave(r)) + x.bandwidth() / 2).attr('y', (r) => y(valor(r)) - 5).attr('text-anchor', 'middle')
+        .text((r) => (valor(r) ? rotuloValor(valor(r)) : ''));
+    }
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(cfg.chave(r)) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', MT).attr('height', H - MB - MT)
+      .style('fill', 'transparent')
+      .on('pointermove pointerdown', (ev, r) => mostrar(ev, r)).on('pointerleave', esconder);
+  }
+}
+
+dash.draw('g_vendas_mes', (el) =>
+  vdBarras(el, 'por_mes', {
+    campo: 'vendas',
+    chave: (r) => r.mes,
+    rotulo: (r) => r.rotulo,
+    titulo: (r) => r.rotulo,
+    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Ticket médio: ' + (r.ticket_medio == null ? '—' : vdReais(r.ticket_medio)), 'Mediana até fechar: ' + (r.dias_mediana == null ? '—' : vdN1(r.dias_mediana) + ' dias')],
+    aria: 'Gráfico de barras com o número de vendas em cada mês da planilha.',
+    vazio: 'Nenhuma venda lançada ainda.',
+  })
+);
+
+dash.draw('g_fat_mes', (el) =>
+  vdBarras(el, 'por_mes', {
+    campo: 'faturamento',
+    cor: 1,
+    chave: (r) => r.mes,
+    rotulo: (r) => r.rotulo,
+    titulo: (r) => r.rotulo,
+    eixo: vdMil,
+    rotuloValor: vdMil,
+    dica: (r) => ['Faturamento: ' + vdReais(r.faturamento), 'Vendas: ' + vdN0(r.vendas), 'Ticket médio: ' + (r.ticket_medio == null ? '—' : vdReais(r.ticket_medio))],
+    aria: 'Gráfico de barras com o faturamento, em reais, em cada mês da planilha.',
+    vazio: 'Nenhum valor lançado ainda.',
+  })
+);
+
+dash.draw('g_faixas', (el) =>
+  vdBarras(el, 'faixas', {
+    horizontal: true,
+    campo: 'vendas',
+    chave: (r) => r.faixa,
+    rotulo: (r) => r.faixa,
+    titulo: (r) => r.faixa,
+    dica: (r) => ['Vendas: ' + vdN0(r.vendas)],
+    aria: 'Gráfico de barras com as vendas por faixa de dias entre o primeiro contato e a venda.',
+    vazio: 'Nenhuma venda com as duas datas preenchidas.',
+  })
+);
+
+const vdTabela = (fonte, colunas, chave) => (tb) => {
+  const d = dash.data(fonte);
+  const caixa = tb.closest('.vd-table-wrap');
+  if (caixa) caixa.classList.toggle('dash-skeleton', d.status === 'loading');
+  const aviso = (texto, classe) => {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = colunas.length;
+    td.className = classe;
+    td.textContent = texto;
+    tr.append(td);
+    return tr;
+  };
+  if (d.status !== 'ok') {
+    tb.replaceChildren();
+    if (d.status === 'error') tb.append(aviso('Esta tabela não carregou. O motivo aparece no topo da página.', 'vd-err'));
+    if (d.status === 'off') tb.append(aviso('Sem dados do DataCrazy por enquanto.', 'vd-note'));
+    return;
+  }
+  const rows = (Array.isArray(d.data) ? d.data : []).filter((r) => !r.cancelada);
+  if (!rows.length) {
+    tb.replaceChildren(aviso('Nada para mostrar ainda.', 'vd-note'));
+    return;
+  }
+  tb.replaceChildren(
+    ...rows.map((r) => {
+      const tr = document.createElement('tr');
+      if (chave) tr.dataset.key = String(r[chave]);
+      for (const [campo, formata, numero] of colunas) {
+        const td = document.createElement('td');
+        if (numero) td.className = 'num';
+        const v = r[campo];
+        td.textContent = v === null || v === undefined ? '—' : formata ? formata(v, r) : String(v);
+        tr.append(td);
+      }
+      return tr;
+    })
+  );
+};
+
+const vdDias = (v) => vdN1(v);
+dash.draw('t_regiao', vdTabela('por_regiao', [['regiao'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true]]));
+dash.draw('t_quem', vdTabela('por_quem', [['quem_fechou'], ['vendas', vdN0, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true]]));
+dash.draw('t_coorte', vdTabela('coorte', [['semana', (s) => vdDM(s) + ' a ' + vdDM(vdMais6(s))], ['leads', vdN0, true], ['vendas', vdN0, true], ['conversao', vdPct, true]], 'semana'));
+dash.draw('t_ddd', vdTabela('conversao_ddd', [['estado'], ['leads', vdN0, true], ['vendas', vdN0, true], ['conversao', vdPct, true]]));
+const vdNaLinha = (fonte, chave, valorChave, campo, formata) => (el) => {
+  const d = dash.data(fonte);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  const linha = d.status === 'ok' && Array.isArray(d.data) ? d.data.find((r) => r[chave] === valorChave) : null;
+  const v = linha ? linha[campo] : null;
+  el.textContent = v === null || v === undefined ? '—' : formata(v);
+};
+dash.draw('c_insta', vdNaLinha('por_criativo', 'criativo', 'Instagram, sem criativo', 'vendas', vdN0));
+dash.draw('c_indic', vdNaLinha('por_criativo', 'criativo', 'Indicação', 'vendas', vdN0));
+dash.draw('c_nao', vdNaLinha('por_criativo', 'criativo', 'Não anotado', 'vendas', vdN0));
+dash.draw('g_criativos', (el) =>
+  vdBarras(el, 'por_criativo', {
+    horizontal: true,
+    campo: 'vendas',
+    filtro: (r) => r.tipo === 'Criativo',
+    limite: 12,
+    chave: (r) => r.criativo,
+    rotulo: (r) => r.criativo,
+    titulo: (r) => r.criativo,
+    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Faturamento: ' + vdReais(r.faturamento), 'Mediana até fechar: ' + (r.dias_mediana == null ? '—' : vdN1(r.dias_mediana) + ' dias'), 'Última venda: ' + vdDMY(r.ultima_venda)],
+    aria: 'Gráfico de barras com os 12 criativos que mais venderam, pelo número de vendas.',
+    vazio: 'Nenhuma venda com criativo anotado.',
+  })
+);
+dash.draw('t_criativos', vdTabela('por_criativo', [['criativo'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true], ['ultima_venda', vdDMY]]));
+dash.draw('t_lista', vdTabela('vendas_lidas', [['chave'], ['venda_em', vdDMY], ['contato_em', vdDMY], ['dias_ate_fechar', vdN0, true], ['valor', vdReais2, true], ['regiao'], ['quem_fechou'], ['procedimento', (v, r) => (v === 'Realizado' || v === 'Agendado') && r.realizacao_em ? v + ' em ' + vdDMY(r.realizacao_em) : v]]));
+</script>
+<script>
+dash.draw('aviso_dc', (el) => {
+  const d = dash.data('entradas');
+  const msg = d.status === 'off' || d.status === 'error' ? d.message || 'A conversão não carregou.' : '';
+  el.textContent = msg;
+  el.hidden = !msg;
+});
+
+(function () {
+  const raiz = document.querySelector('.vd');
+  const status = document.getElementById('fonte-status');
+  const form = document.getElementById('setup');
+  const campo = document.getElementById('setup-link');
+  const cancelar = document.getElementById('setup-cancelar');
+  const GUARDADO = 'vd_tempo_planilha';
+  let ultimaLeitura = 0;
+  let lendo = false;
+
+  const idDaPlanilha = (texto) => {
+    const s = String(texto || '').trim();
+    const m = /\/spreadsheets\/d\/([\w-]{20,})/.exec(s) || /[?&]id=([\w-]{20,})/.exec(s);
+    if (m) return m[1];
+    return /^[\w-]{20,}$/.test(s) ? s : '';
+  };
+  const lerGuardado = () => {
+    try {
+      return localStorage.getItem(GUARDADO) || '';
+    } catch (e) {
+      return '';
+    }
+  };
+  const guardar = (id) => {
+    try {
+      localStorage.setItem(GUARDADO, id);
+    } catch (e) {
+      /* navegador sem armazenamento: o link segue no endereço */
+    }
+  };
+  function planilhaAtual() {
+    const daUrl = idDaPlanilha(new URLSearchParams(location.search).get('planilha'));
+    if (daUrl) {
+      guardar(daUrl);
+      return daUrl;
+    }
+    return idDaPlanilha(lerGuardado());
+  }
+  function fixarNaUrl(id) {
+    const u = new URL(location.href);
+    if (u.searchParams.get('planilha') === id) return;
+    u.searchParams.set('planilha', id);
+    history.replaceState(null, '', u);
+  }
+
+  function desenhar() {
+    for (const el of document.querySelectorAll('[data-draw]')) {
+      const fn = VD.draws[el.dataset.draw];
+      if (!fn) continue;
+      try {
+        fn(el);
+      } catch (e) {
+        console.error('[painel] desenho ' + el.dataset.draw, e);
+      }
+    }
+  }
+
+  function calcular() {
+    for (const [id, def] of VD.calcs) {
+      const entradas = def.inputs.map((k) => dash.data(k));
+      const ruim = entradas.find((d) => d.status === 'error') || entradas.find((d) => d.status === 'off');
+      if (ruim) {
+        VD.store[id] = { status: ruim.status, data: null, message: ruim.message };
+        continue;
+      }
+      if (entradas.some((d) => d.status !== 'ok')) {
+        VD.store[id] = { status: 'loading', data: null };
+        continue;
+      }
+      try {
+        VD.store[id] = { status: 'ok', data: def.fn(...entradas.map((d) => d.data)) };
+      } catch (e) {
+        console.error('[painel] cálculo ' + id, e);
+        VD.store[id] = { status: 'error', data: null, message: e.message };
+      }
+    }
+  }
+
+  function mostrarStatus() {
+    const p = VD.store.planilha;
+    status.classList.remove('vd-err');
+    if (!p || p.status === 'loading') {
+      status.textContent = 'Lendo a planilha…';
+      return;
+    }
+    if (p.status === 'error') {
+      status.classList.add('vd-err');
+      status.textContent = 'Não consegui ler a planilha: ' + p.message + '.';
+      return;
+    }
+    const hora = new Date(ultimaLeitura || Date.now()).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const meta = p.meta || {};
+    let texto = 'Planilha lida às ' + hora + ' · ' + (meta.abas || []).length + ' abas de mês';
+    if (meta.semColunas && meta.semColunas.length) texto += ' · sem coluna de venda ou de valor: ' + meta.semColunas.join(', ');
+    if (p.falhaRecente) texto += ' · a última atualização falhou (' + p.falhaRecente + ')';
+    status.textContent = texto + '.';
+  }
+
+  async function carregar(silencioso) {
+    const id = planilhaAtual();
+    if (!id) {
+      abrirConexao();
+      return;
+    }
+    if (lendo) return;
+    lendo = true;
+    fecharConexao();
+    if (!silencioso) {
+      VD.store = {};
+      calcular();
+      desenhar();
+    }
+    mostrarStatus();
+    await Promise.all(
+      Object.entries(VD.loaders).map(async ([nome, def]) => {
+        const antes = VD.store[nome];
+        try {
+          const r = await def.fn({ planilha: id });
+          VD.store[nome] = r && r.off ? { status: 'off', data: null, message: r.message } : { status: 'ok', data: r.data, meta: r.meta };
+        } catch (e) {
+          console.error('[painel] fonte ' + nome, e);
+          if (silencioso && antes && antes.status === 'ok') VD.store[nome] = { ...antes, falhaRecente: e.message };
+          else VD.store[nome] = { status: 'error', data: null, message: e.message };
+        }
+        if (nome === 'planilha') ultimaLeitura = Date.now();
+        calcular();
+        desenhar();
+        mostrarStatus();
+      })
+    );
+    lendo = false;
+  }
+
+  function abrirConexao() {
+    const temPlanilha = !!planilhaAtual();
+    raiz.classList.toggle('vd--sem-fonte', !temPlanilha);
+    cancelar.hidden = !temPlanilha;
+    form.hidden = false;
+    campo.value = '';
+    campo.focus();
+  }
+  function fecharConexao() {
+    form.hidden = true;
+    raiz.classList.remove('vd--sem-fonte');
+  }
+
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const id = idDaPlanilha(campo.value);
+    if (!id) {
+      campo.setCustomValidity('Esse link não parece de uma planilha do Google.');
+      campo.reportValidity();
+      return;
+    }
+    campo.setCustomValidity('');
+    guardar(id);
+    fixarNaUrl(id);
+    carregar(false);
+  });
+  campo.addEventListener('input', () => campo.setCustomValidity(''));
+  cancelar.addEventListener('click', fecharConexao);
+  document.getElementById('btn-trocar').addEventListener('click', abrirConexao);
+  document.getElementById('btn-atualizar').addEventListener('click', () => carregar(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - ultimaLeitura > 2 * 60e3) carregar(true);
+  });
+  setInterval(() => {
+    if (!document.hidden) carregar(true);
+  }, 10 * 60e3);
+  let espera;
+  window.addEventListener('resize', () => {
+    clearTimeout(espera);
+    espera = setTimeout(desenhar, 150);
+  });
+  const esquema = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  if (esquema && esquema.addEventListener) esquema.addEventListener('change', desenhar);
+
+  const inicial = planilhaAtual();
+  if (inicial) fixarNaUrl(inicial);
+  carregar(false);
+})();
+</script>
+</body>
+</html>
