@@ -237,7 +237,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
           <tbody data-draw="t_regiao"></tbody>
         </table>
       </div>
-      <p class="vd-note">Pela cidade lançada na planilha. Interior de MS inclui Dourados e as demais cidades do estado.</p>
+      <p class="vd-note">Pela cidade lançada na planilha. Dourados e Região reúne Dourados e as demais cidades de MS, fora Campo Grande.</p>
     </section>
   </div>
 
@@ -297,7 +297,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
       <li><b class="dash-skeleton" data-draw="d_ajustes" data-source="resumo" data-field="datas_ajustadas" data-row="0">—</b> datas foram lidas com ajuste: primeiro contato com o ano digitado um ano à frente, data no formato mês/dia, data sem ano e realização com o ano errado. A linha de cada uma aparece na planilha pelo Aba · linha.</li>
       <li><b class="dash-skeleton" data-draw="d_sem_tempo" data-source="resumo" data-field="sem_tempo" data-row="0">—</b> vendas ficam fora do tempo até fechar: sem data de primeiro contato, primeiro contato depois da venda ou data da venda fora do mês da aba. Elas continuam nas contagens e no faturamento.</li>
       <li>Da venda ao procedimento conta só procedimentos com data já passada. Datas futuras contam como agendadas, e "?/?" ou vazio como sem data. Realização mais de 60 dias antes da venda é lida como do ano seguinte.</li>
-      <li>Região: Campo Grande; Interior de MS (cidades com -MS, cidades de MS conhecidas e, se a cidade não for reconhecida, DDD 67); São Paulo; Exterior. Cidades que caíram em Outros: <b class="dash-skeleton" data-draw="d_outros" data-source="resumo" data-field="cidades_outros" data-row="0">—</b>.</li>
+      <li>Região: Campo Grande; Dourados e Região, que reúne as demais cidades de MS (cidades com -MS, cidades de MS conhecidas e, se a cidade não for reconhecida, DDD 67); São Paulo; Exterior. Cidades que caíram em Outros: <b class="dash-skeleton" data-draw="d_outros" data-source="resumo" data-field="cidades_outros" data-row="0">—</b>.</li>
       <li>Quem fechou: Cris, José, Letícia, Priccila ou Ana, o primeiro desses nomes no último trecho da observação. <b class="dash-skeleton" data-draw="d_sem_nome" data-source="resumo" data-field="sem_nome" data-row="0">—</b> vendas não citam ninguém da equipe.</li>
       <li>Criativo: o nome escrito na observação, entre parênteses ou depois de "criativo". Variantes do mesmo anúncio foram juntadas, como "Quanto custa uma cirurgia" em Quanto custa e "blusa branca" ou "blazer branco" em Roupa branca. Quando o fundo do vídeo é citado (leão, parede verde, ponte), ele define o criativo. Instagram, sem criativo, é a venda anotada só como vinda do Instagram.</li>
       <li>Conversão: leads criados no DataCrazy por semana desde 26/10, contra as vendas da planilha cujo primeiro contato caiu na mesma semana. Por estado, usa o DDD do telefone nas duas pontas: 67 é MS, 11 a 19 é SP.</li>
@@ -633,8 +633,8 @@ dash.calc('vendas_lidas', {
       if (/sao paulo/.test(c)) return 'São Paulo';
       if (/^(campo gr?ande|cg)\b/.test(partes[0])) return 'Campo Grande';
       if (/bolivia|paraguai|portug/.test(c)) return 'Exterior';
-      if (/-\s*ms\b/.test(c) || partes.some((p) => CIDADES_MS.some((x) => p.startsWith(x)))) return 'Interior de MS';
-      if (ddd === '67') return 'Interior de MS';
+      if (/-\s*ms\b/.test(c) || partes.some((p) => CIDADES_MS.some((x) => p.startsWith(x)))) return 'Dourados e Região';
+      if (ddd === '67') return 'Dourados e Região';
       return 'Outros';
     };
     const EQUIPE = [
@@ -943,7 +943,7 @@ dash.calc('por_regiao', {
       const meio = (s.length - 1) / 2;
       return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
     };
-    return ['Campo Grande', 'Interior de MS', 'São Paulo', 'Exterior', 'Outros']
+    return ['Campo Grande', 'Dourados e Região', 'São Paulo', 'Exterior', 'Outros']
       .map((regiao) => {
         const da = validas.filter((v) => v.regiao === regiao);
         const comValor = da.filter((v) => v.valor != null);
