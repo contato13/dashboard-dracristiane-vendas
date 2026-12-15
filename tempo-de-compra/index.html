@@ -76,6 +76,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
 .vd-setup label{font-weight:var(--cds-font-weight-medium)}
 .vd-setup-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
 .vd-setup input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-bg);color:var(--color-fg)}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);min-height:2rem}
 .vd--sem-fonte>:not(.vd-head):not(.vd-setup){display:none!important}
 .vd--sem-fonte .vd-fresh,.vd--sem-fonte .vd-lede{display:none}
 </style>
@@ -114,6 +115,10 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
 .vd-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
 .vd-details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
 .vd-details ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;display:grid;gap:var(--cds-gap-xs);line-height:1.5;max-width:80ch}
+.vd-periodo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--cds-gap-sm) var(--cds-gap-md)}
+.vd-campo{display:grid;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.vd-campo input{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);min-height:2rem}
+.vd-periodo .vd-note{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -122,7 +127,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <h1>Vendas e tempo de fechamento</h1>
     <p class="vd-sub">Clínica Dra. Cristiane · vendas da planilha Tempo de Compra do Lead Comercial, lida ao vivo (uma aba por mês, o mês da venda é o da aba). Os leads novos do DataCrazy entram só na conversão.</p>
     <p class="vd-fresh" id="atualizacao">Última venda lançada na planilha: <b class="dash-skeleton" data-draw="f_ultima" data-source="resumo" data-field="ultima_venda" data-row="0">—</b>, há <b class="dash-skeleton" data-draw="f_dias" data-source="resumo" data-field="dias_desde_ultima" data-row="0">—</b> dias. O que não foi lançado na planilha não aparece aqui.</p>
-    <p class="vd-lede" id="resumo-frase">De <span class="dash-skeleton" data-draw="lede_inicio" data-source="resumo" data-field="primeiro_mes" data-row="0">—</span> para cá, a planilha tem <b class="dash-skeleton" data-draw="lede_total" data-source="resumo" data-field="vendas_total" data-row="0">—</b> vendas e R$ <b class="dash-skeleton" data-draw="lede_fat" data-source="resumo" data-field="faturamento_total" data-row="0">—</b> de faturamento. Metade das vendas fechou em até <b class="dash-skeleton" data-draw="lede_mediana" data-source="resumo" data-field="dias_mediana" data-row="0">—</b> dias depois do primeiro contato.</p>
+    <p class="vd-lede" id="resumo-frase"><span class="dash-skeleton" data-draw="lede_periodo" data-source="resumo" data-field="frase_periodo" data-row="0">—</span>, a planilha tem <b class="dash-skeleton" data-draw="lede_total" data-source="resumo" data-field="vendas_total" data-row="0">—</b> vendas e R$ <b class="dash-skeleton" data-draw="lede_fat" data-source="resumo" data-field="faturamento_total" data-row="0">—</b> de faturamento. Metade das vendas fechou em até <b class="dash-skeleton" data-draw="lede_mediana" data-source="resumo" data-field="dias_mediana" data-row="0">—</b> dias depois do primeiro contato.</p>
   </header>
 
 
@@ -142,16 +147,34 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <p class="vd-note">A planilha precisa estar aberta para quem tem o link, como leitor. O link fica neste endereço (dá para salvar nos favoritos) e neste navegador. Ele não vai para o código do site.</p>
   </form>
 
+  <div class="vd-periodo" id="periodo" role="group" aria-label="Período das vendas">
+    <label class="vd-campo">Período
+      <select class="dash-select" id="periodo-atalho">
+        <option value="tudo">Tudo</option>
+        <option value="mes">Este mês</option>
+        <option value="mes_passado">Mês passado</option>
+        <option value="30">Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+        <option value="ano">Este ano</option>
+        <option value="personalizado">Personalizado</option>
+      </select>
+    </label>
+    <label class="vd-campo">De <input type="date" id="periodo-de" min="2024-01-01" max="2030-12-31"></label>
+    <label class="vd-campo">Até <input type="date" id="periodo-ate" min="2024-01-01" max="2030-12-31"></label>
+    <span data-draw="modo"></span>
+    <p class="vd-note">Conta pela data da venda. Com um período escolhido, os cartões comparam com os mesmos dias logo antes dele.</p>
+  </div>
+
   <section class="vd-kpis" id="numeros" aria-label="Números principais">
     <div class="vd-card" id="card-vendas-mes">
-      <h2>Vendas no último mês lançado</h2>
+      <h2><span data-modo="mes">Vendas no último mês lançado</span><span data-modo="periodo" hidden>Vendas no período</span></h2>
       <div class="vd-big"><span class="dash-skeleton" data-draw="k_vendas" data-source="resumo" data-field="vendas_ultimo_mes" data-row="0">—</span></div>
-      <p class="vd-note"><span class="dash-skeleton" data-draw="k_mes" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span><span data-draw="k_parcial"></span> · <span class="dash-skeleton" data-draw="k_vendas_ant" data-source="resumo" data-field="vendas_mes_anterior" data-row="0">—</span> em <span class="dash-skeleton" data-draw="k_mes_ant" data-source="resumo" data-field="mes_anterior" data-row="0">—</span> (<span class="dash-skeleton" data-draw="k_var_vendas" data-source="resumo" data-field="variacao_vendas" data-row="0">—</span>)</p>
+      <p class="vd-note"><span class="dash-skeleton" data-draw="k_mes" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span><span data-draw="k_parcial"></span> · <span class="dash-skeleton" data-draw="k_vendas_ant" data-source="resumo" data-field="vendas_mes_anterior" data-row="0">—</span> <span class="dash-skeleton" data-draw="k_comparacao" data-source="resumo" data-field="comparacao" data-row="0">—</span> (<span class="dash-skeleton" data-draw="k_var_vendas" data-source="resumo" data-field="variacao_vendas" data-row="0">—</span>)</p>
     </div>
     <div class="vd-card" id="card-faturamento-mes">
-      <h2>Faturamento no último mês lançado</h2>
+      <h2><span data-modo="mes">Faturamento no último mês lançado</span><span data-modo="periodo" hidden>Faturamento no período</span></h2>
       <div class="vd-big">R$ <span class="dash-skeleton" data-draw="k_fat" data-source="resumo" data-field="faturamento_ultimo_mes" data-row="0">—</span></div>
-      <p class="vd-note">ticket médio R$ <span class="dash-skeleton" data-draw="k_ticket" data-source="resumo" data-field="ticket_ultimo_mes" data-row="0">—</span> · R$ <span class="dash-skeleton" data-draw="k_fat_ant" data-source="resumo" data-field="faturamento_mes_anterior" data-row="0">—</span> no mês anterior (<span class="dash-skeleton" data-draw="k_var_fat" data-source="resumo" data-field="variacao_faturamento" data-row="0">—</span>)</p>
+      <p class="vd-note">ticket médio R$ <span class="dash-skeleton" data-draw="k_ticket" data-source="resumo" data-field="ticket_ultimo_mes" data-row="0">—</span> · R$ <span class="dash-skeleton" data-draw="k_fat_ant" data-source="resumo" data-field="faturamento_mes_anterior" data-row="0">—</span> <span class="dash-skeleton" data-draw="k_comparacao" data-source="resumo" data-field="comparacao" data-row="0">—</span> (<span class="dash-skeleton" data-draw="k_var_fat" data-source="resumo" data-field="variacao_faturamento" data-row="0">—</span>)</p>
     </div>
     <div class="vd-card" id="card-tempo">
       <h2>Tempo até fechar</h2>
@@ -166,7 +189,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <div class="vd-card" id="card-conversao">
       <h2>Conversão dos leads novos</h2>
       <div class="vd-big"><span class="dash-skeleton" data-draw="k_conv" data-source="conversao" data-field="conversao_novos" data-row="0">—</span></div>
-      <p class="vd-note"><span class="dash-skeleton" data-draw="k_conv_v" data-source="conversao" data-field="vendas_leads_novos" data-row="0">—</span> vendas na planilha de <span class="dash-skeleton" data-draw="k_conv_l" data-source="conversao" data-field="leads_novos" data-row="0">—</span> leads criados no DataCrazy desde 26/10. Sobe à medida que as vendas recentes são lançadas.</p>
+      <p class="vd-note"><span class="dash-skeleton" data-draw="k_conv_v" data-source="conversao" data-field="vendas_leads_novos" data-row="0">—</span> vendas na planilha de <span class="dash-skeleton" data-draw="k_conv_l" data-source="conversao" data-field="leads_novos" data-row="0">—</span> leads criados no DataCrazy <span class="dash-skeleton" data-draw="k_conv_janela" data-source="conversao" data-field="janela" data-row="0">—</span>. Sobe à medida que as vendas recentes são lançadas.</p>
       <p class="vd-note" data-draw="aviso_dc" hidden></p>
     </div>
   </section>
@@ -258,7 +281,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
   <section class="vd-sec" id="lista">
     <h2>Vendas lançadas, da mais recente para a mais antiga</h2>
     <div class="vd-table-wrap vd-scroll dash-skeleton">
-      <table class="vd-table" data-source="vendas_lidas" data-row-key="chave">
+      <table class="vd-table" data-source="vendas_periodo" data-row-key="chave">
         <thead><tr><th data-field="chave">Aba · linha</th><th data-field="venda_em">Venda</th><th data-field="contato_em">Primeiro contato</th><th class="num" data-field="dias_ate_fechar">Dias até fechar</th><th class="num" data-field="valor">Valor</th><th data-field="regiao">Região</th><th data-field="quem_fechou">Quem fechou</th><th data-field="procedimento">Procedimento</th></tr></thead>
         <tbody data-draw="t_lista"></tbody>
       </table>
@@ -278,6 +301,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
       <li>Quem fechou: Cris, José, Letícia, Priccila ou Ana, o primeiro desses nomes no último trecho da observação. <b class="dash-skeleton" data-draw="d_sem_nome" data-source="resumo" data-field="sem_nome" data-row="0">—</b> vendas não citam ninguém da equipe.</li>
       <li>Criativo: o nome escrito na observação, entre parênteses ou depois de "criativo". Variantes do mesmo anúncio foram juntadas, como "Quanto custa uma cirurgia" em Quanto custa e "blusa branca" ou "blazer branco" em Roupa branca. Quando o fundo do vídeo é citado (leão, parede verde, ponte), ele define o criativo. Instagram, sem criativo, é a venda anotada só como vinda do Instagram.</li>
       <li>Conversão: leads criados no DataCrazy por semana desde 26/10, contra as vendas da planilha cujo primeiro contato caiu na mesma semana. Por estado, usa o DDD do telefone nas duas pontas: 67 é MS, 11 a 19 é SP.</li>
+      <li>Período: conta pela data da venda. Venda com data fora do mês da aba, ou sem data legível, entra no primeiro dia do mês da aba. Os cartões comparam o período com os mesmos dias logo antes dele, e a conversão usa as semanas de entrada dos leads que começam dentro do período.</li>
     </ul>
   </details>
 </div>
@@ -285,7 +309,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
 <script>
 // Guarda os dados de cada fonte e de cada cálculo e redesenha os elementos marcados com
 // data-draw. As funções de cálculo e de desenho mais abaixo são as mesmas do painel no Claude.
-const VD = { loaders: {}, calcs: [], draws: {}, store: {} };
+const VD = { loaders: {}, calcs: [], draws: {}, store: {}, params: { de: '', ate: '' }, ouvintes: [], aoMudarParams: null };
 const dash = {
   loader(id, def) {
     VD.loaders[id] = def;
@@ -298,6 +322,25 @@ const dash = {
   },
   data(id) {
     return VD.store[id] || { status: 'loading', data: null };
+  },
+  params() {
+    return { ...VD.params };
+  },
+  setParams(valores) {
+    for (const [nome, valor] of Object.entries(valores || {})) VD.params[nome] = valor == null ? '' : valor;
+    if (VD.aoMudarParams) VD.aoMudarParams();
+  },
+  resetParams() {
+    VD.params = { de: '', ate: '' };
+    if (VD.aoMudarParams) VD.aoMudarParams();
+  },
+  onData(fn) {
+    VD.ouvintes.push(fn);
+    try {
+      fn();
+    } catch (e) {
+      console.error('[painel] onData', e);
+    }
   },
   get colors() {
     const css = getComputedStyle(document.documentElement);
@@ -693,6 +736,7 @@ dash.calc('vendas_lidas', {
           mes: p.mes,
           cancelada,
           venda_em: venda && !venda.soMes ? venda.data : null,
+          dia_venda: vendaBoa ? venda.data : p.mes + '-01',
           contato_em: contato && !contato.soMes ? contato.data : null,
           realizacao_em: real && !real.soMes ? real.data : null,
           procedimento,
@@ -713,18 +757,64 @@ dash.calc('vendas_lidas', {
   },
 });
 
-dash.calc('resumo', {
-  title: 'Resumo das vendas',
-  description: 'Totais, último mês lançado contra o anterior, mediana e quartis de dias até fechar, mediana da venda ao procedimento e o que ficou de fora das contas.',
+dash.calc('periodo', {
+  title: 'Período escolhido',
+  description: 'As datas escolhidas no topo da página e o período anterior de mesma duração, usado na comparação dos cartões. Sem datas, vale tudo o que a planilha tem.',
   inputs: ['vendas_lidas'],
   fn: (vendas) => {
+    const p = dash.params() || {};
+    const data = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : '');
+    let de = data(p.de);
+    let ate = data(p.ate);
+    if (de && ate && de > ate) [de, ate] = [ate, de];
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const dias = vendas.map((v) => v.dia_venda).filter(Boolean).sort();
+    const inicio = de || dias[0] || hoje;
+    let fim = ate || (dias.length && dias[dias.length - 1] > hoje ? dias[dias.length - 1] : hoje);
+    if (fim < inicio) fim = inicio;
+    const somaDias = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+    const duracao = Math.round((Date.parse(fim) - Date.parse(inicio)) / 864e5) + 1;
+    const dmy = (s) => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
+    return [
+      {
+        ativo: !!(de || ate),
+        de: inicio,
+        ate: fim,
+        dias: duracao,
+        de_anterior: somaDias(inicio, -duracao),
+        ate_anterior: somaDias(inicio, -1),
+        rotulo: dmy(inicio) + ' a ' + dmy(fim),
+      },
+    ];
+  },
+});
+
+dash.calc('vendas_periodo', {
+  title: 'Vendas do período escolhido',
+  description: 'As vendas da planilha cuja data de venda cai no período escolhido no topo da página; sem período, todas. Venda com data fora do mês da aba, ou sem data legível, conta no primeiro dia do mês da aba.',
+  inputs: ['vendas_lidas', 'periodo'],
+  fn: (vendas, periodo) => {
+    const p = periodo[0];
+    if (!p || !p.ativo) return vendas;
+    return vendas.filter((v) => v.dia_venda >= p.de && v.dia_venda <= p.ate);
+  },
+});
+
+dash.calc('resumo', {
+  title: 'Resumo das vendas',
+  description: 'Totais do período escolhido (ou de tudo), a janela dos cartões contra a anterior (último mês lançado contra o mês antes dele, ou o período contra os mesmos dias logo antes), mediana e quartis de dias até fechar, mediana da venda ao procedimento e o que ficou de fora das contas.',
+  inputs: ['vendas_lidas', 'periodo'],
+  fn: (vendas, periodo) => {
     const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-    const validas = vendas.filter((v) => !v.cancelada);
+    const per = periodo[0] || { ativo: false };
+    const dentro = (v, de, ate) => v.dia_venda >= de && v.dia_venda <= ate;
+    const doPeriodo = per.ativo ? vendas.filter((v) => dentro(v, per.de, per.ate)) : vendas;
+    const todas = vendas.filter((v) => !v.cancelada);
+    const validas = doPeriodo.filter((v) => !v.cancelada);
     const meses = [...new Set(validas.map((v) => v.mes))].sort();
-    const ultimo = meses[meses.length - 1] || null;
-    const anterior = meses[meses.length - 2] || null;
     const nomeMes = (m) => (m ? NOMES[Number(m.slice(5, 7)) - 1] + ' de ' + m.slice(0, 4) : null);
+    const dmy = (s) => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
     const soma = (xs) => xs.reduce((s, v) => s + (Number(v.valor) || 0), 0);
     const ticket = (xs) => {
       const com = xs.filter((v) => v.valor != null);
@@ -739,29 +829,39 @@ dash.calc('resumo', {
       const hi = Math.ceil(pos);
       return Math.round((s[lo] + (s[hi] - s[lo]) * (pos - lo)) * 10) / 10;
     };
-    const doUltimo = validas.filter((v) => v.mes === ultimo);
-    const doAnterior = validas.filter((v) => v.mes === anterior);
+    // Janela dos cartões: o período escolhido contra os mesmos dias logo antes, ou o último mês lançado contra o anterior.
+    const ultimo = meses[meses.length - 1] || null;
+    const anterior = meses[meses.length - 2] || null;
+    const atual = per.ativo ? validas : validas.filter((v) => v.mes === ultimo);
+    const antes = per.ativo ? todas.filter((v) => dentro(v, per.de_anterior, per.ate_anterior)) : validas.filter((v) => v.mes === anterior);
+    let comparacao = anterior ? 'em ' + nomeMes(anterior) : 'sem mês anterior';
+    if (per.ativo) comparacao = per.dias === 1 ? 'no dia anterior' : 'nos ' + per.dias + ' dias anteriores';
     const tempos = validas.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar);
     const proc = validas.filter((v) => v.dias_ate_procedimento != null).map((v) => v.dias_ate_procedimento);
-    const datas = validas.map((v) => v.venda_em).filter((d) => d && d <= hoje).sort();
+    const datas = todas.map((v) => v.venda_em).filter((d) => d && d <= hoje).sort();
     const ultima = datas[datas.length - 1] || null;
     const outros = [...new Set(validas.filter((v) => v.regiao === 'Outros').map((v) => v.cidade || '(sem cidade)'))];
+    let frase = meses.length ? 'De ' + nomeMes(meses[0]) + ' para cá' : 'Até agora';
+    if (per.ativo) frase = 'De ' + per.rotulo;
     return [
       {
+        modo: per.ativo ? 'periodo' : 'mes',
+        frase_periodo: frase,
         vendas_total: validas.length,
         faturamento_total: Math.round(soma(validas)),
         ticket_medio: ticket(validas),
         primeiro_mes: nomeMes(meses[0]),
-        ultimo_mes: nomeMes(ultimo),
-        ultimo_mes_em_andamento: ultimo === hoje.slice(0, 7),
-        vendas_ultimo_mes: doUltimo.length,
-        faturamento_ultimo_mes: Math.round(soma(doUltimo)),
-        ticket_ultimo_mes: ticket(doUltimo),
-        mes_anterior: nomeMes(anterior),
-        vendas_mes_anterior: doAnterior.length,
-        faturamento_mes_anterior: Math.round(soma(doAnterior)),
-        variacao_vendas: variacao(doUltimo.length, doAnterior.length),
-        variacao_faturamento: variacao(soma(doUltimo), soma(doAnterior)),
+        ultimo_mes: per.ativo ? per.rotulo : nomeMes(ultimo),
+        ultimo_mes_em_andamento: per.ativo ? per.ate >= hoje : ultimo === hoje.slice(0, 7),
+        vendas_ultimo_mes: atual.length,
+        faturamento_ultimo_mes: Math.round(soma(atual)),
+        ticket_ultimo_mes: ticket(atual),
+        mes_anterior: per.ativo ? dmy(per.de_anterior) + ' a ' + dmy(per.ate_anterior) : nomeMes(anterior),
+        comparacao,
+        vendas_mes_anterior: antes.length,
+        faturamento_mes_anterior: Math.round(soma(antes)),
+        variacao_vendas: variacao(atual.length, antes.length),
+        variacao_faturamento: variacao(soma(atual), soma(antes)),
         dias_mediana: quantil(tempos, 0.5),
         dias_p25: quantil(tempos, 0.25),
         dias_p75: quantil(tempos, 0.75),
@@ -772,7 +872,7 @@ dash.calc('resumo', {
         sem_data_procedimento: validas.filter((v) => v.procedimento === 'Sem data').length,
         ultima_venda: ultima,
         dias_desde_ultima: ultima ? Math.round((Date.parse(hoje) - Date.parse(ultima)) / 864e5) : null,
-        canceladas: vendas.filter((v) => v.cancelada).length,
+        canceladas: doPeriodo.filter((v) => v.cancelada).length,
         datas_ajustadas: validas.filter((v) => v.ajuste).length,
         sem_tempo: validas.filter((v) => v.dias_ate_fechar == null).length,
         cidades_outros: outros.length ? outros.join(', ') : 'nenhuma',
@@ -785,7 +885,7 @@ dash.calc('resumo', {
 dash.calc('por_mes', {
   title: 'Vendas e faturamento por mês',
   description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar por aba de mês, sem as canceladas.',
-  inputs: ['vendas_lidas'],
+  inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     const validas = vendas.filter((v) => !v.cancelada);
@@ -814,7 +914,7 @@ dash.calc('por_mes', {
 dash.calc('faixas', {
   title: 'Tempo até fechar, por faixa de dias',
   description: 'Vendas agrupadas pelos dias entre o primeiro contato e a venda.',
-  inputs: ['vendas_lidas'],
+  inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const FAIXAS = [
       ['No mesmo dia', 0, 1],
@@ -834,7 +934,7 @@ dash.calc('faixas', {
 dash.calc('por_regiao', {
   title: 'Vendas por região',
   description: 'Vendas, participação, faturamento, ticket médio e mediana de dias até fechar por região da cidade lançada.',
-  inputs: ['vendas_lidas'],
+  inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const validas = vendas.filter((v) => !v.cancelada);
     const mediana = (xs) => {
@@ -864,7 +964,7 @@ dash.calc('por_regiao', {
 dash.calc('por_quem', {
   title: 'Vendas por quem fechou',
   description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar pelo nome da equipe citado no fim da observação.',
-  inputs: ['vendas_lidas'],
+  inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const validas = vendas.filter((v) => !v.cancelada);
     const mediana = (xs) => {
@@ -893,7 +993,7 @@ dash.calc('por_quem', {
 dash.calc('por_criativo', {
   title: 'Vendas por criativo',
   description: 'Vendas, participação, faturamento, ticket médio, mediana de dias até fechar e última venda por criativo anotado na observação. Instagram sem criativo, indicação e sem anotação vêm no fim.',
-  inputs: ['vendas_lidas'],
+  inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const ESPECIAIS = ['Instagram, sem criativo', 'Indicação', 'Não anotado'];
     const validas = vendas.filter((v) => !v.cancelada);
@@ -926,33 +1026,46 @@ dash.calc('por_criativo', {
 
 dash.calc('conversao', {
   title: 'Conversão dos leads novos',
-  description: 'Vendas da planilha com primeiro contato a partir de 26/10, divididas pelos leads criados no DataCrazy desde 26/10.',
-  inputs: ['vendas_lidas', 'entradas'],
-  fn: (vendas, entradas) => {
-    const leads = entradas.reduce((s, e) => s + (Number(e.leads) || 0), 0);
-    const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= '2026-10-26').length;
-    return [{ leads_novos: leads, vendas_leads_novos: vendidos, conversao_novos: leads ? Math.round((vendidos / leads) * 1000) / 10 : null }];
+  description: 'Vendas da planilha cujo primeiro contato caiu nas semanas de entrada consideradas, divididas pelos leads criados no DataCrazy nessas semanas. Sem período, todas as semanas desde 26/10; com período, as semanas que começam dentro dele.',
+  inputs: ['vendas_lidas', 'entradas', 'periodo'],
+  fn: (vendas, entradas, periodo) => {
+    const per = periodo[0] || { ativo: false };
+    const semanas = entradas.filter((e) => !per.ativo || (e.semana >= per.de && e.semana <= per.ate));
+    const depois = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+    const dm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+    const leads = semanas.reduce((s, e) => s + (Number(e.leads) || 0), 0);
+    const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && semanas.some((e) => v.contato_em >= e.semana && v.contato_em < depois(e.semana, 7))).length;
+    let janela = 'desde ' + (semanas.length ? dm(semanas[0].semana) : '26/10');
+    if (per.ativo) janela = semanas.length ? 'nas semanas de ' + dm(semanas[0].semana) + ' a ' + dm(depois(semanas[semanas.length - 1].semana, 6)) : 'no período (nenhuma semana de leads do DataCrazy começa nele)';
+    return [{ leads_novos: leads, vendas_leads_novos: vendidos, conversao_novos: leads ? Math.round((vendidos / leads) * 1000) / 10 : null, janela }];
   },
 });
 
 dash.calc('coorte', {
   title: 'Conversão por semana de entrada',
-  description: 'Para cada semana desde 26/10: leads criados no DataCrazy e vendas da planilha cujo primeiro contato caiu na semana.',
-  inputs: ['vendas_lidas', 'entradas'],
-  fn: (vendas, entradas) =>
-    entradas.map((e) => {
-      const fim = new Date(Date.parse(e.semana + 'T00:00:00Z') + 7 * 864e5).toISOString().slice(0, 10);
-      const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= e.semana && v.contato_em < fim).length;
-      const leads = Number(e.leads) || 0;
-      return { semana: e.semana, leads, vendas: vendidos, conversao: leads ? Math.round((vendidos / leads) * 1000) / 10 : null };
-    }),
+  description: 'Para cada semana desde 26/10, ou só as que começam no período escolhido: leads criados no DataCrazy e vendas da planilha cujo primeiro contato caiu na semana.',
+  inputs: ['vendas_lidas', 'entradas', 'periodo'],
+  fn: (vendas, entradas, periodo) => {
+    const per = periodo[0] || { ativo: false };
+    return entradas
+      .filter((e) => !per.ativo || (e.semana >= per.de && e.semana <= per.ate))
+      .map((e) => {
+        const fim = new Date(Date.parse(e.semana + 'T00:00:00Z') + 7 * 864e5).toISOString().slice(0, 10);
+        const vendidos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= e.semana && v.contato_em < fim).length;
+        const leads = Number(e.leads) || 0;
+        return { semana: e.semana, leads, vendas: vendidos, conversao: leads ? Math.round((vendidos / leads) * 1000) / 10 : null };
+      });
+  },
 });
 
 dash.calc('conversao_ddd', {
   title: 'Conversão por estado (DDD)',
-  description: 'Leads criados no DataCrazy desde 26/10 e vendas da planilha com primeiro contato no mesmo período, pelo DDD do telefone: 67 é MS, 11 a 19 é SP.',
-  inputs: ['vendas_lidas', 'entradas'],
-  fn: (vendas, entradas) => {
+  description: 'Leads criados no DataCrazy nas semanas consideradas (todas desde 26/10, ou as que começam no período escolhido) e vendas da planilha com primeiro contato nessas semanas, pelo DDD do telefone: 67 é MS, 11 a 19 é SP.',
+  inputs: ['vendas_lidas', 'entradas', 'periodo'],
+  fn: (vendas, entradas, periodo) => {
+    const per = periodo[0] || { ativo: false };
+    const semanas = entradas.filter((e) => !per.ativo || (e.semana >= per.de && e.semana <= per.ate));
+    const depois = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
     const estado = (ddd) => {
       const n = Number(ddd);
       if (!n) return 'Sem DDD';
@@ -960,14 +1073,14 @@ dash.calc('conversao_ddd', {
       if (n >= 11 && n <= 19) return 'SP';
       return 'Outros estados';
     };
-    const novos = vendas.filter((v) => !v.cancelada && v.contato_em && v.contato_em >= '2026-10-26');
+    const novos = vendas.filter((v) => !v.cancelada && v.contato_em && semanas.some((e) => v.contato_em >= e.semana && v.contato_em < depois(e.semana, 7)));
     return [
       ['MS', 'ms'],
       ['SP', 'sp'],
       ['Outros estados', 'outros'],
       ['Sem DDD', 'sem_ddd'],
     ].map(([nome, coluna]) => {
-      const leads = entradas.reduce((s, e) => s + (Number(e[coluna]) || 0), 0);
+      const leads = semanas.reduce((s, e) => s + (Number(e[coluna]) || 0), 0);
       const vendidos = novos.filter((v) => estado(v.ddd) === nome).length;
       return { estado: nome, leads, vendas: vendidos, conversao: leads ? Math.round((vendidos / leads) * 1000) / 10 : null };
     });
@@ -1003,14 +1116,14 @@ const vdValor = (fonte, campo, formata) => (el) => {
 
 [
   ['f_ultima', 'resumo', 'ultima_venda', vdDMY],
-  ['lede_inicio', 'resumo', 'primeiro_mes', String],
+  ['lede_periodo', 'resumo', 'frase_periodo', String],
   ['lede_total', 'resumo', 'vendas_total', vdN0],
   ['lede_fat', 'resumo', 'faturamento_total', vdN0],
   ['lede_mediana', 'resumo', 'dias_mediana', vdN1],
   ['k_vendas', 'resumo', 'vendas_ultimo_mes', vdN0],
   ['k_mes', 'resumo', 'ultimo_mes', String],
   ['k_vendas_ant', 'resumo', 'vendas_mes_anterior', vdN0],
-  ['k_mes_ant', 'resumo', 'mes_anterior', String],
+  ['k_comparacao', 'resumo', 'comparacao', String],
   ['k_fat', 'resumo', 'faturamento_ultimo_mes', vdN0],
   ['k_ticket', 'resumo', 'ticket_ultimo_mes', vdN0],
   ['k_fat_ant', 'resumo', 'faturamento_mes_anterior', vdN0],
@@ -1025,6 +1138,7 @@ const vdValor = (fonte, campo, formata) => (el) => {
   ['k_conv', 'conversao', 'conversao_novos', vdPct],
   ['k_conv_v', 'conversao', 'vendas_leads_novos', vdN0],
   ['k_conv_l', 'conversao', 'leads_novos', vdN0],
+  ['k_conv_janela', 'conversao', 'janela', String],
   ['d_canceladas', 'resumo', 'canceladas', vdN0],
   ['d_ajustes', 'resumo', 'datas_ajustadas', vdN0],
   ['d_sem_tempo', 'resumo', 'sem_tempo', vdN0],
@@ -1290,7 +1404,78 @@ dash.draw('g_criativos', (el) =>
   })
 );
 dash.draw('t_criativos', vdTabela('por_criativo', [['criativo'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true], ['ultima_venda', vdDMY]]));
-dash.draw('t_lista', vdTabela('vendas_lidas', [['chave'], ['venda_em', vdDMY], ['contato_em', vdDMY], ['dias_ate_fechar', vdN0, true], ['valor', vdReais2, true], ['regiao'], ['quem_fechou'], ['procedimento', (v, r) => (v === 'Realizado' || v === 'Agendado') && r.realizacao_em ? v + ' em ' + vdDMY(r.realizacao_em) : v]]));
+dash.draw('t_lista', vdTabela('vendas_periodo', [['chave'], ['venda_em', vdDMY], ['contato_em', vdDMY], ['dias_ate_fechar', vdN0, true], ['valor', vdReais2, true], ['regiao'], ['quem_fechou'], ['procedimento', (v, r) => (v === 'Realizado' || v === 'Agendado') && r.realizacao_em ? v + ' em ' + vdDMY(r.realizacao_em) : v]]));
+
+// Período escolhido no topo: atalhos e datas De/Até. Fora das drawings, só escuta e ajusta value.
+const VD_DATA = /^\d{4}-\d{2}-\d{2}$/;
+const vdHoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const vdSomaDias = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const VD_ATALHOS = {
+  tudo: () => ({ de: '', ate: '' }),
+  mes: () => ({ de: vdHoje().slice(0, 8) + '01', ate: vdHoje() }),
+  mes_passado: () => {
+    const fim = vdSomaDias(vdHoje().slice(0, 8) + '01', -1);
+    return { de: fim.slice(0, 8) + '01', ate: fim };
+  },
+  30: () => ({ de: vdSomaDias(vdHoje(), -29), ate: vdHoje() }),
+  90: () => ({ de: vdSomaDias(vdHoje(), -89), ate: vdHoje() }),
+  ano: () => ({ de: vdHoje().slice(0, 4) + '-01-01', ate: vdHoje() }),
+};
+const vdPeriodoAtual = () => {
+  const p = dash.params() || {};
+  return { de: VD_DATA.test(p.de || '') ? p.de : '', ate: VD_DATA.test(p.ate || '') ? p.ate : '' };
+};
+const vdAtalhoAtual = () => {
+  const { de, ate } = vdPeriodoAtual();
+  const achado = Object.entries(VD_ATALHOS).find(([, f]) => {
+    const v = f();
+    return v.de === de && v.ate === ate;
+  });
+  return achado ? achado[0] : 'personalizado';
+};
+const vdMostrarPeriodo = () => {
+  const { de, ate } = vdPeriodoAtual();
+  document.querySelectorAll('#periodo-atalho').forEach((s) => {
+    if (document.activeElement !== s) s.value = vdAtalhoAtual();
+  });
+  document.querySelectorAll('#periodo-de').forEach((i) => {
+    if (document.activeElement !== i) i.value = de;
+  });
+  document.querySelectorAll('#periodo-ate').forEach((i) => {
+    if (document.activeElement !== i) i.value = ate;
+  });
+};
+document.querySelectorAll('#periodo-atalho').forEach((s) =>
+  s.addEventListener('change', () => {
+    if (s.value === 'personalizado') {
+      document.querySelectorAll('#periodo-de').forEach((i) => i.focus());
+      return;
+    }
+    dash.setParams(VD_ATALHOS[s.value]());
+  })
+);
+[
+  ['#periodo-de', 'de'],
+  ['#periodo-ate', 'ate'],
+].forEach(([seletor, nome]) =>
+  document.querySelectorAll(seletor).forEach((i) => {
+    i.addEventListener('change', () => {
+      if (!i.value) dash.setParams({ [nome]: '' });
+      else if (i.validity.valid) dash.setParams({ [nome]: i.value });
+    });
+    i.addEventListener('blur', vdMostrarPeriodo);
+  })
+);
+dash.onData(vdMostrarPeriodo);
+
+// Títulos dos cartões: "no último mês lançado" sem período, "no período" com período.
+dash.draw('modo', () => {
+  const { de, ate } = vdPeriodoAtual();
+  const comPeriodo = !!(de || ate);
+  document.querySelectorAll('[data-modo]').forEach((e) => {
+    e.hidden = (e.dataset.modo === 'periodo') !== comPeriodo;
+  });
+});
 </script>
 <script>
 dash.draw('aviso_dc', (el) => {
@@ -1346,6 +1531,13 @@ dash.draw('aviso_dc', (el) => {
   }
 
   function desenhar() {
+    for (const fn of VD.ouvintes) {
+      try {
+        fn();
+      } catch (e) {
+        console.error('[painel] onData', e);
+      }
+    }
     for (const el of document.querySelectorAll('[data-draw]')) {
       const fn = VD.draws[el.dataset.draw];
       if (!fn) continue;
@@ -1476,6 +1668,21 @@ dash.draw('aviso_dc', (el) => {
   });
   const esquema = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   if (esquema && esquema.addEventListener) esquema.addEventListener('change', desenhar);
+
+  // Período: vem do endereço (?de=&ate=) e volta para ele a cada mudança, para o link abrir no mesmo período.
+  const DATA = /^\d{4}-\d{2}-\d{2}$/;
+  const daUrl = new URLSearchParams(location.search);
+  for (const nome of ['de', 'ate']) if (DATA.test(daUrl.get(nome) || '')) VD.params[nome] = daUrl.get(nome);
+  VD.aoMudarParams = () => {
+    const u = new URL(location.href);
+    for (const nome of ['de', 'ate']) {
+      if (DATA.test(VD.params[nome] || '')) u.searchParams.set(nome, VD.params[nome]);
+      else u.searchParams.delete(nome);
+    }
+    history.replaceState(null, '', u);
+    calcular();
+    desenhar();
+  };
 
   const inicial = planilhaAtual();
   if (inicial) fixarNaUrl(inicial);
