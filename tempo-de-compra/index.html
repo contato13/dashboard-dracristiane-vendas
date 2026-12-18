@@ -127,7 +127,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <h1>Vendas e tempo de fechamento</h1>
     <p class="vd-sub">Clínica Dra. Cristiane · vendas da planilha Tempo de Compra do Lead Comercial, lida ao vivo (uma aba por mês, o mês da venda é o da aba). Os leads novos do DataCrazy entram só na conversão.</p>
     <p class="vd-fresh" id="atualizacao">Última venda lançada na planilha: <b class="dash-skeleton" data-draw="f_ultima" data-source="resumo" data-field="ultima_venda" data-row="0">—</b>, há <b class="dash-skeleton" data-draw="f_dias" data-source="resumo" data-field="dias_desde_ultima" data-row="0">—</b> dias. O que não foi lançado na planilha não aparece aqui.</p>
-    <p class="vd-lede" id="resumo-frase"><span class="dash-skeleton" data-draw="lede_periodo" data-source="resumo" data-field="frase_periodo" data-row="0">—</span>, a planilha tem <b class="dash-skeleton" data-draw="lede_total" data-source="resumo" data-field="vendas_total" data-row="0">—</b> vendas e R$ <b class="dash-skeleton" data-draw="lede_fat" data-source="resumo" data-field="faturamento_total" data-row="0">—</b> de faturamento. Metade das vendas fechou em até <b class="dash-skeleton" data-draw="lede_mediana" data-source="resumo" data-field="dias_mediana" data-row="0">—</b> dias depois do primeiro contato.</p>
+    <p class="vd-lede" id="resumo-frase"><span class="dash-skeleton" data-draw="lede_periodo" data-source="resumo" data-field="frase_periodo" data-row="0">—</span>, a planilha tem <b class="dash-skeleton" data-draw="lede_total" data-source="resumo" data-field="vendas_total" data-row="0">—</b> vendas e R$ <b class="dash-skeleton" data-draw="lede_fat" data-source="resumo" data-field="faturamento_total" data-row="0">—</b> de faturamento. Em média, as vendas fecharam <b class="dash-skeleton" data-draw="lede_media" data-source="resumo" data-field="dias_media" data-row="0">—</b> dias depois do primeiro contato.</p>
   </header>
 
 
@@ -178,13 +178,13 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     </div>
     <div class="vd-card" id="card-tempo">
       <h2>Tempo até fechar</h2>
-      <div class="vd-big"><span class="dash-skeleton" data-draw="k_med" data-source="resumo" data-field="dias_mediana" data-row="0">—</span> dias</div>
-      <p class="vd-note">mediana de <span class="dash-skeleton" data-draw="k_n" data-source="resumo" data-field="n_tempo" data-row="0">—</span> vendas, do primeiro contato à venda · a metade do meio fica entre <span class="dash-skeleton" data-draw="k_p25" data-source="resumo" data-field="dias_p25" data-row="0">—</span> e <span class="dash-skeleton" data-draw="k_p75" data-source="resumo" data-field="dias_p75" data-row="0">—</span> dias</p>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_media" data-source="resumo" data-field="dias_media" data-row="0">—</span> dias</div>
+      <p class="vd-note">média de <span class="dash-skeleton" data-draw="k_n" data-source="resumo" data-field="n_tempo" data-row="0">—</span> vendas, do primeiro contato à venda · a metade do meio fica entre <span class="dash-skeleton" data-draw="k_p25" data-source="resumo" data-field="dias_p25" data-row="0">—</span> e <span class="dash-skeleton" data-draw="k_p75" data-source="resumo" data-field="dias_p75" data-row="0">—</span> dias</p>
     </div>
     <div class="vd-card" id="card-procedimento">
       <h2>Da venda ao procedimento</h2>
-      <div class="vd-big"><span class="dash-skeleton" data-draw="k_proc" data-source="resumo" data-field="proc_mediana" data-row="0">—</span> dias</div>
-      <p class="vd-note">mediana de <span class="dash-skeleton" data-draw="k_n_proc" data-source="resumo" data-field="n_proc" data-row="0">—</span> procedimentos já realizados · <span class="dash-skeleton" data-draw="k_agendados" data-source="resumo" data-field="agendados" data-row="0">—</span> agendados e <span class="dash-skeleton" data-draw="k_sem_data" data-source="resumo" data-field="sem_data_procedimento" data-row="0">—</span> sem data</p>
+      <div class="vd-big"><span class="dash-skeleton" data-draw="k_proc" data-source="resumo" data-field="proc_media" data-row="0">—</span> dias</div>
+      <p class="vd-note">média de <span class="dash-skeleton" data-draw="k_n_proc" data-source="resumo" data-field="n_proc" data-row="0">—</span> procedimentos já realizados · <span class="dash-skeleton" data-draw="k_agendados" data-source="resumo" data-field="agendados" data-row="0">—</span> agendados e <span class="dash-skeleton" data-draw="k_sem_data" data-source="resumo" data-field="sem_data_procedimento" data-row="0">—</span> sem data</p>
     </div>
     <div class="vd-card" id="card-conversao">
       <h2>Conversão dos leads novos</h2>
@@ -215,7 +215,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <p class="vd-note">Os 12 criativos com mais vendas. Ficam fora do gráfico <b class="dash-skeleton" data-draw="c_insta" data-source="por_criativo" data-field="vendas" data-where="criativo=Instagram, sem criativo">—</b> vendas anotadas só como vindas do Instagram, <b class="dash-skeleton" data-draw="c_indic" data-source="por_criativo" data-field="vendas" data-where="criativo=Indicação">—</b> de indicação e <b class="dash-skeleton" data-draw="c_nao" data-source="por_criativo" data-field="vendas" data-where="criativo=Não anotado">—</b> sem origem anotada.</p>
     <div class="vd-table-wrap vd-scroll dash-skeleton">
       <table class="vd-table" data-source="por_criativo" data-row-key="criativo">
-        <thead><tr><th data-field="criativo">Criativo</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias até fechar</th><th data-field="ultima_venda">Última venda</th></tr></thead>
+        <thead><tr><th data-field="criativo">Criativo</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_media">Média de dias até fechar</th><th data-field="ultima_venda">Última venda</th></tr></thead>
         <tbody data-draw="t_criativos"></tbody>
       </table>
     </div>
@@ -233,7 +233,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
       <h2>Por região</h2>
       <div class="vd-table-wrap dash-skeleton">
         <table class="vd-table" data-source="por_regiao" data-row-key="regiao">
-          <thead><tr><th data-field="regiao">Região</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias</th></tr></thead>
+          <thead><tr><th data-field="regiao">Região</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="participacao">% das vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_media">Média de dias</th></tr></thead>
           <tbody data-draw="t_regiao"></tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@ body{margin:0;padding:32px 20px 64px;background:var(--color-bg)}
     <h2>Por quem fechou</h2>
     <div class="vd-table-wrap dash-skeleton">
       <table class="vd-table" data-source="por_quem" data-row-key="quem_fechou">
-        <thead><tr><th data-field="quem_fechou">Quem fechou</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_mediana">Mediana de dias</th></tr></thead>
+        <thead><tr><th data-field="quem_fechou">Quem fechou</th><th class="num" data-field="vendas">Vendas</th><th class="num" data-field="faturamento">Faturamento</th><th class="num" data-field="ticket_medio">Ticket médio</th><th class="num" data-field="dias_media">Média de dias</th></tr></thead>
         <tbody data-draw="t_quem"></tbody>
       </table>
     </div>
@@ -802,7 +802,7 @@ dash.calc('vendas_periodo', {
 
 dash.calc('resumo', {
   title: 'Resumo das vendas',
-  description: 'Totais do período escolhido (ou de tudo), a janela dos cartões contra a anterior (último mês lançado contra o mês antes dele, ou o período contra os mesmos dias logo antes), mediana e quartis de dias até fechar, mediana da venda ao procedimento e o que ficou de fora das contas.',
+  description: 'Totais do período escolhido (ou de tudo), a janela dos cartões contra a anterior (último mês lançado contra o mês antes dele, ou o período contra os mesmos dias logo antes), média e quartis de dias até fechar, média de dias da venda ao procedimento e o que ficou de fora das contas.',
   inputs: ['vendas_lidas', 'periodo'],
   fn: (vendas, periodo) => {
     const NOMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -821,6 +821,7 @@ dash.calc('resumo', {
       return com.length ? Math.round(soma(com) / com.length) : null;
     };
     const variacao = (agora, antes) => (antes ? Math.round(((agora - antes) / antes) * 1000) / 10 : null);
+    const media = (xs) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
     const quantil = (xs, q) => {
       if (!xs.length) return null;
       const s = [...xs].sort((a, b) => a - b);
@@ -862,11 +863,11 @@ dash.calc('resumo', {
         faturamento_mes_anterior: Math.round(soma(antes)),
         variacao_vendas: variacao(atual.length, antes.length),
         variacao_faturamento: variacao(soma(atual), soma(antes)),
-        dias_mediana: quantil(tempos, 0.5),
+        dias_media: media(tempos),
         dias_p25: quantil(tempos, 0.25),
         dias_p75: quantil(tempos, 0.75),
         n_tempo: tempos.length,
-        proc_mediana: quantil(proc, 0.5),
+        proc_media: media(proc),
         n_proc: proc.length,
         agendados: validas.filter((v) => v.procedimento === 'Agendado').length,
         sem_data_procedimento: validas.filter((v) => v.procedimento === 'Sem data').length,
@@ -884,17 +885,12 @@ dash.calc('resumo', {
 
 dash.calc('por_mes', {
   title: 'Vendas e faturamento por mês',
-  description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar por aba de mês, sem as canceladas.',
+  description: 'Vendas, faturamento, ticket médio e média de dias até fechar por aba de mês, sem as canceladas.',
   inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     const validas = vendas.filter((v) => !v.cancelada);
-    const mediana = (xs) => {
-      if (!xs.length) return null;
-      const s = [...xs].sort((a, b) => a - b);
-      const meio = (s.length - 1) / 2;
-      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
-    };
+    const media = (xs) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
     return [...new Set(validas.map((v) => v.mes))].sort().map((mes) => {
       const doMes = validas.filter((v) => v.mes === mes);
       const comValor = doMes.filter((v) => v.valor != null);
@@ -905,7 +901,7 @@ dash.calc('por_mes', {
         vendas: doMes.length,
         faturamento: Math.round(faturamento),
         ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
-        dias_mediana: mediana(doMes.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+        dias_media: media(doMes.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
       };
     });
   },
@@ -933,16 +929,11 @@ dash.calc('faixas', {
 
 dash.calc('por_regiao', {
   title: 'Vendas por região',
-  description: 'Vendas, participação, faturamento, ticket médio e mediana de dias até fechar por região da cidade lançada.',
+  description: 'Vendas, participação, faturamento, ticket médio e média de dias até fechar por região da cidade lançada.',
   inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const validas = vendas.filter((v) => !v.cancelada);
-    const mediana = (xs) => {
-      if (!xs.length) return null;
-      const s = [...xs].sort((a, b) => a - b);
-      const meio = (s.length - 1) / 2;
-      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
-    };
+    const media = (xs) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
     return ['Campo Grande', 'Dourados e Região', 'São Paulo', 'Exterior', 'Outros']
       .map((regiao) => {
         const da = validas.filter((v) => v.regiao === regiao);
@@ -954,7 +945,7 @@ dash.calc('por_regiao', {
           participacao: validas.length ? Math.round((da.length / validas.length) * 1000) / 10 : null,
           faturamento: Math.round(faturamento),
           ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
-          dias_mediana: mediana(da.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+          dias_media: media(da.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
         };
       })
       .filter((r) => r.vendas > 0);
@@ -963,16 +954,11 @@ dash.calc('por_regiao', {
 
 dash.calc('por_quem', {
   title: 'Vendas por quem fechou',
-  description: 'Vendas, faturamento, ticket médio e mediana de dias até fechar pelo nome da equipe citado no fim da observação.',
+  description: 'Vendas, faturamento, ticket médio e média de dias até fechar pelo nome da equipe citado no fim da observação.',
   inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const validas = vendas.filter((v) => !v.cancelada);
-    const mediana = (xs) => {
-      if (!xs.length) return null;
-      const s = [...xs].sort((a, b) => a - b);
-      const meio = (s.length - 1) / 2;
-      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
-    };
+    const media = (xs) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
     return [...new Set(validas.map((v) => v.quem_fechou))]
       .map((quem) => {
         const de = validas.filter((v) => v.quem_fechou === quem);
@@ -983,7 +969,7 @@ dash.calc('por_quem', {
           vendas: de.length,
           faturamento: Math.round(faturamento),
           ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
-          dias_mediana: mediana(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+          dias_media: media(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
         };
       })
       .sort((a, b) => (a.quem_fechou === 'Não citado') - (b.quem_fechou === 'Não citado') || b.vendas - a.vendas);
@@ -992,17 +978,12 @@ dash.calc('por_quem', {
 
 dash.calc('por_criativo', {
   title: 'Vendas por criativo',
-  description: 'Vendas, participação, faturamento, ticket médio, mediana de dias até fechar e última venda por criativo anotado na observação. Instagram sem criativo, indicação e sem anotação vêm no fim.',
+  description: 'Vendas, participação, faturamento, ticket médio, média de dias até fechar e última venda por criativo anotado na observação. Instagram sem criativo, indicação e sem anotação vêm no fim.',
   inputs: ['vendas_periodo'],
   fn: (vendas) => {
     const ESPECIAIS = ['Instagram, sem criativo', 'Indicação', 'Não anotado'];
     const validas = vendas.filter((v) => !v.cancelada);
-    const mediana = (xs) => {
-      if (!xs.length) return null;
-      const s = [...xs].sort((a, b) => a - b);
-      const meio = (s.length - 1) / 2;
-      return Math.round(((s[Math.floor(meio)] + s[Math.ceil(meio)]) / 2) * 10) / 10;
-    };
+    const media = (xs) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
     return [...new Set([...validas.map((v) => v.criativo), ...ESPECIAIS])]
       .map((criativo) => {
         const de = validas.filter((v) => v.criativo === criativo);
@@ -1016,7 +997,7 @@ dash.calc('por_criativo', {
           participacao: validas.length ? Math.round((de.length / validas.length) * 1000) / 10 : null,
           faturamento: Math.round(faturamento),
           ticket_medio: comValor.length ? Math.round(faturamento / comValor.length) : null,
-          dias_mediana: mediana(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
+          dias_media: media(de.filter((v) => v.dias_ate_fechar != null).map((v) => v.dias_ate_fechar)),
           ultima_venda: datas[datas.length - 1] || null,
         };
       })
@@ -1119,7 +1100,7 @@ const vdValor = (fonte, campo, formata) => (el) => {
   ['lede_periodo', 'resumo', 'frase_periodo', String],
   ['lede_total', 'resumo', 'vendas_total', vdN0],
   ['lede_fat', 'resumo', 'faturamento_total', vdN0],
-  ['lede_mediana', 'resumo', 'dias_mediana', vdN1],
+  ['lede_media', 'resumo', 'dias_media', vdN1],
   ['k_vendas', 'resumo', 'vendas_ultimo_mes', vdN0],
   ['k_mes', 'resumo', 'ultimo_mes', String],
   ['k_vendas_ant', 'resumo', 'vendas_mes_anterior', vdN0],
@@ -1127,11 +1108,11 @@ const vdValor = (fonte, campo, formata) => (el) => {
   ['k_fat', 'resumo', 'faturamento_ultimo_mes', vdN0],
   ['k_ticket', 'resumo', 'ticket_ultimo_mes', vdN0],
   ['k_fat_ant', 'resumo', 'faturamento_mes_anterior', vdN0],
-  ['k_med', 'resumo', 'dias_mediana', vdN1],
+  ['k_media', 'resumo', 'dias_media', vdN1],
   ['k_n', 'resumo', 'n_tempo', vdN0],
   ['k_p25', 'resumo', 'dias_p25', vdN1],
   ['k_p75', 'resumo', 'dias_p75', vdN1],
-  ['k_proc', 'resumo', 'proc_mediana', vdN1],
+  ['k_proc', 'resumo', 'proc_media', vdN1],
   ['k_n_proc', 'resumo', 'n_proc', vdN0],
   ['k_agendados', 'resumo', 'agendados', vdN0],
   ['k_sem_data', 'resumo', 'sem_data_procedimento', vdN0],
@@ -1300,7 +1281,7 @@ dash.draw('g_vendas_mes', (el) =>
     chave: (r) => r.mes,
     rotulo: (r) => r.rotulo,
     titulo: (r) => r.rotulo,
-    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Ticket médio: ' + (r.ticket_medio == null ? '—' : vdReais(r.ticket_medio)), 'Mediana até fechar: ' + (r.dias_mediana == null ? '—' : vdN1(r.dias_mediana) + ' dias')],
+    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Ticket médio: ' + (r.ticket_medio == null ? '—' : vdReais(r.ticket_medio)), 'Média até fechar: ' + (r.dias_media == null ? '—' : vdN1(r.dias_media) + ' dias')],
     aria: 'Gráfico de barras com o número de vendas em cada mês da planilha.',
     vazio: 'Nenhuma venda lançada ainda.',
   })
@@ -1375,8 +1356,8 @@ const vdTabela = (fonte, colunas, chave) => (tb) => {
 };
 
 const vdDias = (v) => vdN1(v);
-dash.draw('t_regiao', vdTabela('por_regiao', [['regiao'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true]]));
-dash.draw('t_quem', vdTabela('por_quem', [['quem_fechou'], ['vendas', vdN0, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true]]));
+dash.draw('t_regiao', vdTabela('por_regiao', [['regiao'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_media', vdDias, true]]));
+dash.draw('t_quem', vdTabela('por_quem', [['quem_fechou'], ['vendas', vdN0, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_media', vdDias, true]]));
 dash.draw('t_coorte', vdTabela('coorte', [['semana', (s) => vdDM(s) + ' a ' + vdDM(vdMais6(s))], ['leads', vdN0, true], ['vendas', vdN0, true], ['conversao', vdPct, true]], 'semana'));
 dash.draw('t_ddd', vdTabela('conversao_ddd', [['estado'], ['leads', vdN0, true], ['vendas', vdN0, true], ['conversao', vdPct, true]]));
 const vdNaLinha = (fonte, chave, valorChave, campo, formata) => (el) => {
@@ -1398,12 +1379,12 @@ dash.draw('g_criativos', (el) =>
     chave: (r) => r.criativo,
     rotulo: (r) => r.criativo,
     titulo: (r) => r.criativo,
-    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Faturamento: ' + vdReais(r.faturamento), 'Mediana até fechar: ' + (r.dias_mediana == null ? '—' : vdN1(r.dias_mediana) + ' dias'), 'Última venda: ' + vdDMY(r.ultima_venda)],
+    dica: (r) => ['Vendas: ' + vdN0(r.vendas), 'Faturamento: ' + vdReais(r.faturamento), 'Média até fechar: ' + (r.dias_media == null ? '—' : vdN1(r.dias_media) + ' dias'), 'Última venda: ' + vdDMY(r.ultima_venda)],
     aria: 'Gráfico de barras com os 12 criativos que mais venderam, pelo número de vendas.',
     vazio: 'Nenhuma venda com criativo anotado.',
   })
 );
-dash.draw('t_criativos', vdTabela('por_criativo', [['criativo'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_mediana', vdDias, true], ['ultima_venda', vdDMY]]));
+dash.draw('t_criativos', vdTabela('por_criativo', [['criativo'], ['vendas', vdN0, true], ['participacao', vdPct, true], ['faturamento', vdReais, true], ['ticket_medio', vdReais, true], ['dias_media', vdDias, true], ['ultima_venda', vdDMY]]));
 dash.draw('t_lista', vdTabela('vendas_periodo', [['chave'], ['venda_em', vdDMY], ['contato_em', vdDMY], ['dias_ate_fechar', vdN0, true], ['valor', vdReais2, true], ['regiao'], ['quem_fechou'], ['procedimento', (v, r) => (v === 'Realizado' || v === 'Agendado') && r.realizacao_em ? v + ' em ' + vdDMY(r.realizacao_em) : v]]));
 
 // Período escolhido no topo: atalhos e datas De/Até. Fora das drawings, só escuta e ajusta value.
